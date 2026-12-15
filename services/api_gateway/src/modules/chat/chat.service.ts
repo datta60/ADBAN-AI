@@ -16,7 +16,13 @@ import {
   type PublicMessage,
 } from '../../db/repositories/message.repository';
 import { UserRepository } from '../../db/repositories/user.repository';
-import type { IAIProvider } from '../ai/ai.provider';
+import type { AIIntelligenceMeta, IAIProvider } from '../ai/ai.provider';
+import { ConversationContextBuilder } from '../intelligence/context.builder';
+import {
+  RuleBasedIntentDetector,
+  type IIntentDetector,
+  type IntentAnalysis,
+} from '../intelligence/intent.detector';
 import { MemoryIngestionService } from '../memory/memory.extractor';
 import {
   MongoMemoryRetriever,
@@ -37,6 +43,8 @@ export class ChatService {
       logger?: Logger;
       memoryRetriever?: IMemoryRetriever;
       memoryIngestion?: MemoryIngestionService;
+      intentDetector?: IIntentDetector;
+      contextBuilder?: ConversationContextBuilder;
     },
   ) {}
 
@@ -169,6 +177,7 @@ export class ChatService {
     userMessage: PublicMessage;
     assistantMessage: PublicMessage;
     memoryEvents?: { savedCount: number; pendingConsentCount: number };
+    intelligenceMeta?: AIIntelligenceMeta;
   }> {
     const {
       users,
@@ -195,10 +204,30 @@ export class ChatService {
       );
     }
 
+    const inputMode: MessageInputMode = input.inputMode ?? 'text';
     const existingConvId = conv?._id.toHexString();
     const contextHistory = existingConvId
       ? await messages.listRecentContext(existingConvId, input.userId, 16)
       : [];
+
+    // Advisory intent & register detection (never executes actions or mutates memories)
+    let intentAnalysis: IntentAnalysis | undefined;
+    try {
+      const detector =
+        this.options?.intentDetector ?? new RuleBasedIntentDetector();
+      intentAnalysis = detector.detect({
+        text: input.content,
+        preferredLanguage: input.language,
+      });
+    } catch (error) {
+      this.options?.logger?.warn(
+        'Intent detection skipped due to error.',
+        {
+          userId: input.userId,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        },
+      );
+    }
 
     // Retrieve personal memories safely; retrieval errors must never break chat.
     let memoryContext = '';
@@ -210,6 +239,7 @@ export class ChatService {
         userId: input.userId,
         query: input.content,
         language: input.language,
+        intent: intentAnalysis,
       });
       memoryContext = retrieved.formattedContext;
     } catch (error) {
@@ -222,23 +252,28 @@ export class ChatService {
       );
     }
 
+    const contextBuilder =
+      this.options?.contextBuilder ?? new ConversationContextBuilder();
+    const builtContext = contextBuilder.build({
+      recentHistory: contextHistory.map((m) => ({
+        role: m.role,
+        content: m.content,
+      })),
+      currentUserMessage: input.content,
+      memoryContext,
+      intentAnalysis,
+    });
+
     // Generate AI reply before persisting records so AI failures leave zero
     // orphaned conversations or partial message turns in MongoDB.
     const aiResult = await this.aiProvider.generateReply({
       userId: input.userId,
       conversationId: existingConvId ?? 'new',
       language: input.language,
-      messages: [
-        ...(memoryContext
-          ? [{ role: 'system' as const, content: memoryContext }]
-          : []),
-        ...contextHistory.map((m) => ({
-          role: m.role,
-          content: m.content,
-        })),
-        { role: 'user', content: input.content },
-      ],
+      messages: builtContext.messages,
       personality,
+      intent: intentAnalysis,
+      inputMode,
     });
 
     if (!conv) {
@@ -250,7 +285,6 @@ export class ChatService {
     }
 
     const convId = conv._id.toHexString();
-    const inputMode: MessageInputMode = input.inputMode ?? 'text';
     const userMsgDoc = await messages.appendMessage({
       conversationId: convId,
       userId: input.userId,
@@ -320,6 +354,9 @@ export class ChatService {
       userMessage: toPublicMessage(userMsgDoc),
       assistantMessage: toPublicMessage(assistantMsgDoc),
       ...(memoryEvents ? { memoryEvents } : {}),
+      ...(aiResult.intelligenceMeta
+        ? { intelligenceMeta: aiResult.intelligenceMeta }
+        : {}),
     };
   }
 }

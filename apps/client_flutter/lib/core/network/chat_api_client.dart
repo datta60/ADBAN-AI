@@ -81,16 +81,70 @@ class ChatMessageItem {
   }
 }
 
+class ChatIntelligenceMeta {
+  const ChatIntelligenceMeta({
+    required this.detectedIntent,
+    required this.languageRegister,
+    required this.usedMemoryCount,
+    required this.inputMode,
+    required this.isMockEngine,
+  });
+
+  final String detectedIntent;
+  final String languageRegister;
+  final int usedMemoryCount;
+  final String inputMode;
+  final bool isMockEngine;
+
+  static ChatIntelligenceMeta? tryFromJson(dynamic raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    final intent = raw['detectedIntent'];
+    final register = raw['languageRegister'];
+    if (intent is! String || register is! String) return null;
+    return ChatIntelligenceMeta(
+      detectedIntent: intent,
+      languageRegister: register,
+      usedMemoryCount: (raw['usedMemoryCount'] as num?)?.toInt() ?? 0,
+      inputMode: (raw['inputMode'] as String?) ?? 'text',
+      isMockEngine: (raw['isMockEngine'] as bool?) ?? true,
+    );
+  }
+}
+
+class ChatMemoryEvents {
+  const ChatMemoryEvents({
+    required this.savedCount,
+    required this.pendingConsentCount,
+  });
+
+  final int savedCount;
+  final int pendingConsentCount;
+
+  bool get hasEvents => savedCount > 0 || pendingConsentCount > 0;
+
+  static ChatMemoryEvents? tryFromJson(dynamic raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    final saved = (raw['savedCount'] as num?)?.toInt() ?? 0;
+    final pending = (raw['pendingConsentCount'] as num?)?.toInt() ?? 0;
+    if (saved <= 0 && pending <= 0) return null;
+    return ChatMemoryEvents(savedCount: saved, pendingConsentCount: pending);
+  }
+}
+
 class ChatSendResult {
   const ChatSendResult({
     required this.conversation,
     required this.userMessage,
     required this.assistantMessage,
+    this.intelligenceMeta,
+    this.memoryEvents,
   });
 
   final ChatConversation conversation;
   final ChatMessageItem userMessage;
   final ChatMessageItem assistantMessage;
+  final ChatIntelligenceMeta? intelligenceMeta;
+  final ChatMemoryEvents? memoryEvents;
 }
 
 class ChatApiClient {
@@ -204,6 +258,10 @@ class ChatApiClient {
       assistantMessage: ChatMessageItem.fromJson(
         data['assistantMessage'] as Map<String, dynamic>,
       ),
+      intelligenceMeta: ChatIntelligenceMeta.tryFromJson(
+        data['intelligenceMeta'],
+      ),
+      memoryEvents: ChatMemoryEvents.tryFromJson(data['memoryEvents']),
     );
   }
 }

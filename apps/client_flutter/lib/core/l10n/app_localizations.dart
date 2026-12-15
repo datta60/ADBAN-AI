@@ -1089,6 +1089,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fact'**
   String get memoryCatFact;
+
+  /// No description provided for @intelDetailsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence details'**
+  String get intelDetailsToggle;
+
+  /// No description provided for @intelIntentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Intent'**
+  String get intelIntentLabel;
+
+  /// No description provided for @intelRegisterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get intelRegisterLabel;
+
+  /// No description provided for @intelMemoryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal memory context used'**
+  String get intelMemoryUsed;
+
+  /// No description provided for @intelNoMemoryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal memory used'**
+  String get intelNoMemoryUsed;
+
+  /// No description provided for @intelHistoryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation context applied'**
+  String get intelHistoryUsed;
+
+  /// No description provided for @intelLocalMockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Mock Engine (No external LLM)'**
+  String get intelLocalMockBadge;
+
+  /// No description provided for @intelRegisterEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get intelRegisterEn;
+
+  /// No description provided for @intelRegisterBn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla'**
+  String get intelRegisterBn;
+
+  /// No description provided for @intelRegisterBanglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Banglish'**
+  String get intelRegisterBanglish;
+
+  /// No description provided for @intelRegisterHi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi'**
+  String get intelRegisterHi;
+
+  /// No description provided for @intelIntentQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get intelIntentQuestion;
+
+  /// No description provided for @intelIntentPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Preference'**
+  String get intelIntentPreference;
+
+  /// No description provided for @intelIntentPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning & Goal'**
+  String get intelIntentPlanning;
+
+  /// No description provided for @intelIntentTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task / Reminder'**
+  String get intelIntentTask;
+
+  /// No description provided for @intelIntentMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get intelIntentMemory;
+
+  /// No description provided for @intelIntentCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual / Greeting'**
+  String get intelIntentCasual;
+
+  /// No description provided for @intelMemorySavedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'New personal memory saved.'**
+  String get intelMemorySavedNotice;
+
+  /// No description provided for @intelMemoryPendingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive memory awaiting your approval.'**
+  String get intelMemoryPendingNotice;
+
+  /// No description provided for @intelOpenMemoryButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Memory'**
+  String get intelOpenMemoryButton;
 }
 
 class _AppLocalizationsDelegate

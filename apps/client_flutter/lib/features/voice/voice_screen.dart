@@ -7,6 +7,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_settings_provider.dart';
 import '../../core/theme/adban_theme.dart';
 import '../../core/widgets/adban_card.dart';
+import '../../core/widgets/intelligence_meta_badge.dart';
 import '../../core/widgets/voice_orb.dart';
 import '../chat/chat_provider.dart';
 import 'voice_provider.dart';
@@ -31,6 +32,7 @@ class VoiceScreen extends ConsumerWidget {
     final settings = ref.watch(appSettingsProvider);
     final session = ref.watch(voiceSessionProvider);
     final controller = ref.read(voiceSessionProvider.notifier);
+    final chatState = ref.watch(activeChatProvider);
     final activeChat = ref.watch(activeChatProvider);
 
     final statusLabel = switch (session.phase) {
@@ -270,6 +272,13 @@ class VoiceScreen extends ConsumerWidget {
                                   : theme.textTheme.bodyMedium,
                             ),
                           ),
+                          if (session.lastReply.isNotEmpty &&
+                              chatState.lastIntelligenceMeta?.inputMode ==
+                                  'voice')
+                            IntelligenceMetaBadge(
+                              meta: chatState.lastIntelligenceMeta!,
+                              hasHistoryContext: chatState.messages.length > 2,
+                            ),
                         ],
                       ),
                     );
@@ -295,6 +304,15 @@ class VoiceScreen extends ConsumerWidget {
                 ),
 
                 const SizedBox(height: 18),
+
+                if (chatState.lastMemoryEvents != null &&
+                    chatState.lastMemoryEvents!.hasEvents) ...[
+                  MemoryEventBanner(
+                    events: chatState.lastMemoryEvents!,
+                    onOpenMemory: () => context.go('/memory'),
+                  ),
+                  const SizedBox(height: 10),
+                ],
 
                 // Continuous Mode (OFF by default) & Strict 3-Language Selector
                 AdbanCard(

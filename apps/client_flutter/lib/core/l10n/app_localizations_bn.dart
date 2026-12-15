@@ -534,4 +534,65 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get memoryCatFact => 'তথ্য';
+
+  @override
+  String get intelDetailsToggle => 'ইন্টেলিজেন্স তথ্য';
+
+  @override
+  String get intelIntentLabel => 'উদ্দেশ্য';
+
+  @override
+  String get intelRegisterLabel => 'ভাষার ধরন';
+
+  @override
+  String get intelMemoryUsed => 'ব্যক্তিগত মেমরি প্রেক্ষাপট ব্যবহৃত হয়েছে';
+
+  @override
+  String get intelNoMemoryUsed => 'কোনো ব্যক্তিগত মেমরি ব্যবহৃত হয়নি';
+
+  @override
+  String get intelHistoryUsed => 'আগের কথোপকথনের প্রেক্ষাপট ব্যবহৃত';
+
+  @override
+  String get intelLocalMockBadge => 'লোকাল মক ইঞ্জিন (কোনো বাহ্যিক LLM নয়)';
+
+  @override
+  String get intelRegisterEn => 'ইংরেজি';
+
+  @override
+  String get intelRegisterBn => 'বাংলা';
+
+  @override
+  String get intelRegisterBanglish => 'বাংলিশ';
+
+  @override
+  String get intelRegisterHi => 'হিন্দি';
+
+  @override
+  String get intelIntentQuestion => 'প্রশ্ন';
+
+  @override
+  String get intelIntentPreference => 'পছন্দ';
+
+  @override
+  String get intelIntentPlanning => 'পরিকল্পনা ও লক্ষ্য';
+
+  @override
+  String get intelIntentTask => 'কাজ / রিমাইন্ডার';
+
+  @override
+  String get intelIntentMemory => 'মেমরি';
+
+  @override
+  String get intelIntentCasual => 'সাধারণ আলাপ';
+
+  @override
+  String get intelMemorySavedNotice => 'নতুন ব্যক্তিগত মেমরি সংরক্ষিত হয়েছে।';
+
+  @override
+  String get intelMemoryPendingNotice =>
+      'সংবেদনশীল মেমরি আপনার অনুমোদনের অপেক্ষায় রয়েছে।';
+
+  @override
+  String get intelOpenMemoryButton => 'মেমরি দেখুন';
 }

@@ -7,6 +7,7 @@ import '../../core/network/auth_api_client.dart';
 import '../../core/network/chat_api_client.dart';
 import '../../core/providers/app_settings_provider.dart';
 import '../auth/auth_provider.dart';
+import '../memory/memory_provider.dart';
 
 final chatApiClientProvider = Provider<ChatApiClient>((ref) {
   return ChatApiClient(ref.read(authApiClientProvider));
@@ -221,6 +222,9 @@ class ActiveChatState {
     this.isSending = false,
     this.errorMessage,
     this.lastFailedContent,
+    this.lastIntelligenceMeta,
+    this.lastMemoryEvents,
+    this.messageIntelligence = const {},
   });
 
   final ChatConversation? conversation;
@@ -229,6 +233,9 @@ class ActiveChatState {
   final bool isSending;
   final String? errorMessage;
   final String? lastFailedContent;
+  final ChatIntelligenceMeta? lastIntelligenceMeta;
+  final ChatMemoryEvents? lastMemoryEvents;
+  final Map<String, ChatIntelligenceMeta> messageIntelligence;
 
   ActiveChatState copyWith({
     ChatConversation? conversation,
@@ -240,6 +247,11 @@ class ActiveChatState {
     bool clearError = false,
     String? lastFailedContent,
     bool clearFailedContent = false,
+    ChatIntelligenceMeta? lastIntelligenceMeta,
+    bool clearIntelligence = false,
+    ChatMemoryEvents? lastMemoryEvents,
+    bool clearMemoryEvents = false,
+    Map<String, ChatIntelligenceMeta>? messageIntelligence,
   }) {
     return ActiveChatState(
       conversation: clearConversation
@@ -252,6 +264,13 @@ class ActiveChatState {
       lastFailedContent: clearFailedContent
           ? null
           : (lastFailedContent ?? this.lastFailedContent),
+      lastIntelligenceMeta: clearIntelligence
+          ? null
+          : (lastIntelligenceMeta ?? this.lastIntelligenceMeta),
+      lastMemoryEvents: clearMemoryEvents
+          ? null
+          : (lastMemoryEvents ?? this.lastMemoryEvents),
+      messageIntelligence: messageIntelligence ?? this.messageIntelligence,
     );
   }
 }
@@ -360,11 +379,24 @@ class ActiveChatNotifier extends Notifier<ActiveChatState> {
         ..add(res.userMessage)
         ..add(res.assistantMessage);
 
+      final updatedIntel = Map<String, ChatIntelligenceMeta>.of(
+        state.messageIntelligence,
+      );
+      if (res.intelligenceMeta != null) {
+        updatedIntel[res.assistantMessage.id] = res.intelligenceMeta!;
+      }
+
       state = ActiveChatState(
         conversation: res.conversation,
         messages: updatedMsgs,
+        lastIntelligenceMeta: res.intelligenceMeta,
+        lastMemoryEvents: res.memoryEvents,
+        messageIntelligence: updatedIntel,
       );
       ref.read(conversationsProvider.notifier).upsert(res.conversation);
+      if (res.memoryEvents != null && res.memoryEvents!.hasEvents) {
+        Future.microtask(() => ref.read(memoryProvider.notifier).refresh());
+      }
       return true;
     } on AuthApiException catch (e) {
       state = state.copyWith(

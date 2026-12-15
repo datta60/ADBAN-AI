@@ -74,7 +74,7 @@ export function toPublicMemory(doc: MemoryDocument): PublicMemory {
     isSensitive: doc.isSensitive,
     supersededById: doc.supersededById?.toHexString(),
     lastAccessedAt: doc.lastAccessedAt ? doc.lastAccessedAt.toISOString() : null,
-    accessCount: doc.accessCount,
+    accessCount: doc.accessCount ?? 0,
     expiresAt: doc.expiresAt ? doc.expiresAt.toISOString() : null,
     createdAt: doc.createdAt.toISOString(),
     updatedAt: doc.updatedAt.toISOString(),
@@ -343,5 +343,37 @@ export class MemoryRepository {
     }
     const result = await this.collection.deleteMany(filter);
     return result.deletedCount;
+  }
+
+  /**
+   * Records retrieval access for owned memories. Never modifies another user's
+   * records and safely initializes missing accessCount on legacy documents.
+   */
+  public async recordAccessOwned(
+    memoryIds: string[],
+    userId: string,
+  ): Promise<number> {
+    if (!ObjectId.isValid(userId) || memoryIds.length === 0) {
+      return 0;
+    }
+
+    const validIds = memoryIds
+      .filter((id) => ObjectId.isValid(id))
+      .map((id) => new ObjectId(id));
+    if (validIds.length === 0) {
+      return 0;
+    }
+
+    const result = await this.collection.updateMany(
+      {
+        _id: { $in: validIds },
+        userId: new ObjectId(userId),
+      },
+      {
+        $inc: { accessCount: 1 },
+        $set: { lastAccessedAt: new Date() },
+      },
+    );
+    return result.modifiedCount;
   }
 }

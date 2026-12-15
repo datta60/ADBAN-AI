@@ -537,4 +537,65 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get memoryCatFact => 'तथ्य';
+
+  @override
+  String get intelDetailsToggle => 'इंटेलिजेंस विवरण';
+
+  @override
+  String get intelIntentLabel => 'उद्देश्य';
+
+  @override
+  String get intelRegisterLabel => 'भाषा शैली';
+
+  @override
+  String get intelMemoryUsed => 'व्यक्तिगत मेमोरी संदर्भ उपयोग किया गया';
+
+  @override
+  String get intelNoMemoryUsed => 'कोई व्यक्तिगत मेमोरी उपयोग नहीं हुई';
+
+  @override
+  String get intelHistoryUsed => 'पिछली बातचीत का संदर्भ लागू';
+
+  @override
+  String get intelLocalMockBadge => 'लोकल मॉक इंजन (कोई बाहरी LLM नहीं)';
+
+  @override
+  String get intelRegisterEn => 'अंग्रेज़ी';
+
+  @override
+  String get intelRegisterBn => 'बांग्ला';
+
+  @override
+  String get intelRegisterBanglish => 'बांग्लिश';
+
+  @override
+  String get intelRegisterHi => 'हिंदी';
+
+  @override
+  String get intelIntentQuestion => 'प्रश्न';
+
+  @override
+  String get intelIntentPreference => 'पसंद';
+
+  @override
+  String get intelIntentPlanning => 'योजना और लक्ष्य';
+
+  @override
+  String get intelIntentTask => 'कार्य / रिमाइंडर';
+
+  @override
+  String get intelIntentMemory => 'मेमोरी';
+
+  @override
+  String get intelIntentCasual => 'सामान्य बातचीत';
+
+  @override
+  String get intelMemorySavedNotice => 'नई व्यक्तिगत मेमोरी सहेजी गई।';
+
+  @override
+  String get intelMemoryPendingNotice =>
+      'संवेदनशील मेमोरी आपकी स्वीकृति की प्रतीक्षा में है।';
+
+  @override
+  String get intelOpenMemoryButton => 'मेमोरी देखें';
 }

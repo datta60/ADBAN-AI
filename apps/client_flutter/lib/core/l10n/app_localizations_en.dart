@@ -531,4 +531,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryCatFact => 'Fact';
+
+  @override
+  String get intelDetailsToggle => 'Intelligence details';
+
+  @override
+  String get intelIntentLabel => 'Intent';
+
+  @override
+  String get intelRegisterLabel => 'Register';
+
+  @override
+  String get intelMemoryUsed => 'Personal memory context used';
+
+  @override
+  String get intelNoMemoryUsed => 'No personal memory used';
+
+  @override
+  String get intelHistoryUsed => 'Conversation context applied';
+
+  @override
+  String get intelLocalMockBadge => 'Local Mock Engine (No external LLM)';
+
+  @override
+  String get intelRegisterEn => 'English';
+
+  @override
+  String get intelRegisterBn => 'Bangla';
+
+  @override
+  String get intelRegisterBanglish => 'Banglish';
+
+  @override
+  String get intelRegisterHi => 'Hindi';
+
+  @override
+  String get intelIntentQuestion => 'Question';
+
+  @override
+  String get intelIntentPreference => 'Preference';
+
+  @override
+  String get intelIntentPlanning => 'Planning & Goal';
+
+  @override
+  String get intelIntentTask => 'Task / Reminder';
+
+  @override
+  String get intelIntentMemory => 'Memory';
+
+  @override
+  String get intelIntentCasual => 'Casual / Greeting';
+
+  @override
+  String get intelMemorySavedNotice => 'New personal memory saved.';
+
+  @override
+  String get intelMemoryPendingNotice =>
+      'Sensitive memory awaiting your approval.';
+
+  @override
+  String get intelOpenMemoryButton => 'Review Memory';
 }

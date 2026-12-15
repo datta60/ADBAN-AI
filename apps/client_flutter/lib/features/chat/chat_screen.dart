@@ -6,6 +6,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_settings_provider.dart';
 import '../../core/theme/adban_theme.dart';
 import '../../core/widgets/adban_card.dart';
+import '../../core/widgets/intelligence_meta_badge.dart';
 import '../auth/auth_provider.dart';
 import 'chat_provider.dart';
 
@@ -347,6 +348,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                       msg.content,
                                       style: theme.textTheme.bodyLarge,
                                     ),
+                                    if (!isUser &&
+                                        chat.messageIntelligence[msg.id] !=
+                                            null)
+                                      IntelligenceMetaBadge(
+                                        meta: chat.messageIntelligence[msg.id]!,
+                                        hasHistoryContext: msg.sequence > 2,
+                                      ),
                                   ],
                                 ),
                               ),
@@ -357,6 +365,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     ),
                   ),
           ),
+          if (chat.lastMemoryEvents != null && chat.lastMemoryEvents!.hasEvents)
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 880),
+                child: MemoryEventBanner(
+                  events: chat.lastMemoryEvents!,
+                  onOpenMemory: () => context.go('/memory'),
+                ),
+              ),
+            ),
           if (chat.isSending)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
