@@ -38,6 +38,36 @@ export class NotImplementedPhaseError extends AppError {
   }
 }
 
+export class UnauthorizedError extends AppError {
+  constructor(code = 'AUTH_UNAUTHORIZED', message = 'Authentication required.') {
+    super(401, code, message);
+  }
+}
+
+export class ForbiddenError extends AppError {
+  constructor(code = 'AUTH_FORBIDDEN', message = 'Access denied.') {
+    super(403, code, message);
+  }
+}
+
+export class ConflictError extends AppError {
+  constructor(code = 'RESOURCE_CONFLICT', message = 'Resource already exists.') {
+    super(409, code, message);
+  }
+}
+
+export class TooManyRequestsError extends AppError {
+  constructor(message = 'Too many requests. Please try again shortly.') {
+    super(429, 'RATE_LIMIT_EXCEEDED', message);
+  }
+}
+
+export class ServiceUnavailableError extends AppError {
+  constructor(message = 'Database service is not connected.') {
+    super(503, 'DATABASE_UNAVAILABLE', message);
+  }
+}
+
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
   next(
     new AppError(404, 'ROUTE_NOT_FOUND', `No endpoint matches ${req.method} ${req.originalUrl}.`),

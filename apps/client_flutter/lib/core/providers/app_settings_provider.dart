@@ -121,5 +121,5 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
 
 final appSettingsProvider =
     NotifierProvider<AppSettingsNotifier, AppSettingsState>(
-  AppSettingsNotifier.new,
-);
+      AppSettingsNotifier.new,
+    );

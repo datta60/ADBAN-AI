@@ -36,8 +36,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
         '“আসসালামু আলাইকুম অর্ণব, আজকের শিডিউল আর কাজগুলো গুছিয়ে বলব কি?”',
       SupportedLanguage.hi =>
         '“नमस्ते अर्णब, क्या मैं आज के कार्यों और मीटिंग्स का सारांश सुनाऊँ?”',
-      SupportedLanguage.en =>
-        '“Good morning, Arnob. Ready to walk through your schedule or analyze a task.”',
+      SupportedLanguage.en => '“Good morning, Arnob. Ready to walk through your schedule or analyze a task.”',
     };
 
     return Scaffold(

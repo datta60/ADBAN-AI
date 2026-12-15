@@ -99,7 +99,10 @@ class _AdbanEmblemPainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [primary.withValues(alpha: 0.22), secondary.withValues(alpha: 0.26)],
+        colors: [
+          primary.withValues(alpha: 0.22),
+          secondary.withValues(alpha: 0.26),
+        ],
       ).createShader(Rect.fromCircle(center: center, radius: radius));
 
     final strokePaint = Paint()

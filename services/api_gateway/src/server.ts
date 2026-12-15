@@ -21,7 +21,8 @@ async function bootstrap(): Promise<void> {
 
   const shutdown = (signal: string) => {
     logger.info('Shutting down API Gateway', { signal });
-    server.close(() => {
+    server.close(async () => {
+      await dbAdapter.close();
       process.exit(0);
     });
   };

@@ -10,11 +10,7 @@ import 'adban_card.dart';
 import 'adban_logo.dart';
 
 class AppShell extends ConsumerWidget {
-  const AppShell({
-    super.key,
-    required this.currentPath,
-    required this.child,
-  });
+  const AppShell({super.key, required this.currentPath, required this.child});
 
   final String currentPath;
   final Widget child;
@@ -28,13 +24,48 @@ class AppShell extends ConsumerWidget {
     final isMedium = width >= 640 && width < 960;
 
     final navItems = [
-      (path: '/dashboard', label: l10n.navDashboard, icon: Icons.space_dashboard_outlined, activeIcon: Icons.space_dashboard),
-      (path: '/chat', label: l10n.navChat, icon: Icons.chat_bubble_outline_rounded, activeIcon: Icons.chat_bubble_rounded),
-      (path: '/history', label: l10n.navHistory, icon: Icons.history_rounded, activeIcon: Icons.history_rounded),
-      (path: '/voice', label: l10n.navVoice, icon: Icons.graphic_eq_rounded, activeIcon: Icons.graphic_eq_rounded),
-      (path: '/memory', label: l10n.navMemory, icon: Icons.psychology_outlined, activeIcon: Icons.psychology_rounded),
-      (path: '/settings', label: l10n.navSettings, icon: Icons.tune_rounded, activeIcon: Icons.tune_rounded),
-      (path: '/profile', label: l10n.navProfile, icon: Icons.person_outline_rounded, activeIcon: Icons.person_rounded),
+      (
+        path: '/dashboard',
+        label: l10n.navDashboard,
+        icon: Icons.space_dashboard_outlined,
+        activeIcon: Icons.space_dashboard,
+      ),
+      (
+        path: '/chat',
+        label: l10n.navChat,
+        icon: Icons.chat_bubble_outline_rounded,
+        activeIcon: Icons.chat_bubble_rounded,
+      ),
+      (
+        path: '/history',
+        label: l10n.navHistory,
+        icon: Icons.history_rounded,
+        activeIcon: Icons.history_rounded,
+      ),
+      (
+        path: '/voice',
+        label: l10n.navVoice,
+        icon: Icons.graphic_eq_rounded,
+        activeIcon: Icons.graphic_eq_rounded,
+      ),
+      (
+        path: '/memory',
+        label: l10n.navMemory,
+        icon: Icons.psychology_outlined,
+        activeIcon: Icons.psychology_rounded,
+      ),
+      (
+        path: '/settings',
+        label: l10n.navSettings,
+        icon: Icons.tune_rounded,
+        activeIcon: Icons.tune_rounded,
+      ),
+      (
+        path: '/profile',
+        label: l10n.navProfile,
+        icon: Icons.person_outline_rounded,
+        activeIcon: Icons.person_rounded,
+      ),
     ];
 
     final mobileItems = [
@@ -152,7 +183,8 @@ class AppShell extends ConsumerWidget {
                       padding: const EdgeInsets.all(14),
                       child: AdbanCard(
                         padding: const EdgeInsets.all(12),
-                        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                        backgroundColor:
+                            theme.colorScheme.surfaceContainerHighest,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -168,9 +200,10 @@ class AppShell extends ConsumerWidget {
                                   visualDensity: VisualDensity.compact,
                                   onPressed: () {
                                     final next =
-                                        settings.themePreference == AppThemePreference.dark
-                                            ? AppThemePreference.light
-                                            : AppThemePreference.dark;
+                                        settings.themePreference ==
+                                            AppThemePreference.dark
+                                        ? AppThemePreference.light
+                                        : AppThemePreference.dark;
                                     ref
                                         .read(appSettingsProvider.notifier)
                                         .setThemePreference(next);
@@ -250,8 +283,9 @@ class _SidebarItem extends StatelessWidget {
               vertical: 11,
             ),
             child: Row(
-              mainAxisAlignment:
-                  expanded ? MainAxisAlignment.start : MainAxisAlignment.center,
+              mainAxisAlignment: expanded
+                  ? MainAxisAlignment.start
+                  : MainAxisAlignment.center,
               children: [
                 Icon(
                   selected ? activeIcon : icon,

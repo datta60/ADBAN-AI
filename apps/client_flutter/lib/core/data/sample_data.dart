@@ -75,10 +75,7 @@ class SampleMemoryItem {
   final bool isPinned;
   final bool isSensitive;
 
-  SampleMemoryItem copyWith({
-    String? content,
-    bool? isPinned,
-  }) {
+  SampleMemoryItem copyWith({String? content, bool? isPinned}) {
     return SampleMemoryItem(
       id: id,
       category: category,
@@ -109,8 +106,7 @@ class AdbanSampleData {
     SampleConversation(
       id: 'conv-1',
       title: 'ADBAN AI Phase 1 Architecture',
-      preview:
-          'Verified Express + TypeScript health routes and Flutter responsive shell.',
+      preview: 'Verified Express + TypeScript health routes and Flutter responsive shell.',
       language: SupportedLanguage.en,
       timeLabel: '10m ago',
       isPinned: true,
@@ -119,8 +115,7 @@ class AdbanSampleData {
     SampleConversation(
       id: 'conv-2',
       title: 'ঢাকা প্রজেক্ট শিডিউল ও রিমাইন্ডার',
-      preview:
-          'আজ বিকাল ৪টায় টিম সিঙ্ক—আমি কি একটি রিমাইন্ডার সেট করে দেব?',
+      preview: 'আজ বিকাল ৪টায় টিম সিঙ্ক—আমি কি একটি রিমাইন্ডার সেট করে দেব?',
       language: SupportedLanguage.bn,
       timeLabel: '1h ago',
       isPinned: true,
@@ -138,7 +133,8 @@ class AdbanSampleData {
     SampleConversation(
       id: 'conv-4',
       title: 'दैनिक कार्य सारांश और नोट्स',
-      preview: 'आज के तीन मुख्य कार्य प्राथमिकता के अनुसार क्रमबद्ध किए गए हैं।',
+      preview:
+          'आज के तीन मुख्य कार्य प्राथमिकता के अनुसार क्रमबद्ध किए गए हैं।',
       language: SupportedLanguage.hi,
       timeLabel: '2d ago',
       messageCount: 5,
@@ -149,16 +145,14 @@ class AdbanSampleData {
     SampleChatMessage(
       id: 'm1',
       sender: ChatSender.user,
-      text:
-          'Ajke amar architecture review meeting ache 4 tay. Reminder draft koro and verify our API health contract.',
+      text: 'Ajke amar architecture review meeting ache 4 tay. Reminder draft koro and verify our API health contract.',
       timestamp: '09:30',
       language: SupportedLanguage.bn,
     ),
     SampleChatMessage(
       id: 'm2',
       sender: ChatSender.assistant,
-      text:
-          'অবশ্যই, অর্ণব। আমি আপনার বাংলিশ বার্তাটি বুঝেছি এবং বিকাল ৪:০০ টায় আর্কিটেকচার রিভিউ মিটিংয়ের জন্য একটি রিমাইন্ডার প্রস্তাব তৈরি করেছি।\n\nনোট: ফেজ ১ UI প্রিভিউ মোডে কোনো লাইভ ক্যালেন্ডার বা ডেস্কটপ অ্যাকশন এখনো কার্যকর করা হয়নি—নিচে প্রস্তাবিত অ্যাকশনটি দেখুন:',
+      text: 'অবশ্যই, অর্ণব। আমি আপনার বাংলিশ বার্তাটি বুঝেছি এবং বিকাল ৪:০০ টায় আর্কিটেকচার রিভিউ মিটিংয়ের জন্য একটি রিমাইন্ডার প্রস্তাব তৈরি করেছি।\n\nনোট: ফেজ ১ UI প্রিভিউ মোডে কোনো লাইভ ক্যালেন্ডার বা ডেস্কটপ অ্যাকশন এখনো কার্যকর করা হয়নি—নিচে প্রস্তাবিত অ্যাকশনটি দেখুন:',
       timestamp: '09:30',
       language: SupportedLanguage.bn,
       proposal: SampleActionProposal(
@@ -178,8 +172,7 @@ class AdbanSampleData {
     SampleChatMessage(
       id: 'm4',
       sender: ChatSender.assistant,
-      text:
-          'Here is the Phase 1 `/api/v1/health` JSON contract enforced by Zod on the Express gateway:',
+      text: 'Here is the Phase 1 `/api/v1/health` JSON contract enforced by Zod on the Express gateway:',
       timestamp: '09:32',
       language: SupportedLanguage.en,
       codeSnippet: '''{
@@ -197,23 +190,22 @@ class AdbanSampleData {
     SampleMemoryItem(
       id: 'mem-1',
       category: MemoryCategory.profile,
-      content: 'Creator & primary user: Arnob Datta, based in Bangladesh (UTC+6).',
+      content:
+          'Creator & primary user: Arnob Datta, based in Bangladesh (UTC+6).',
       sourceTitle: 'Onboarding Profile',
       isPinned: true,
     ),
     SampleMemoryItem(
       id: 'mem-2',
       category: MemoryCategory.preference,
-      content:
-          'Prefers natural Bangladeshi Bangla responses even when typing in Banglish.',
+      content: 'Prefers natural Bangladeshi Bangla responses even when typing in Banglish.',
       sourceTitle: 'Language Calibration',
       isPinned: true,
     ),
     SampleMemoryItem(
       id: 'mem-3',
       category: MemoryCategory.project,
-      content:
-          'Building ADBAN AI across Windows, macOS, Android, iOS, and Web using Flutter + Express TS.',
+      content: 'Building ADBAN AI across Windows, macOS, Android, iOS, and Web using Flutter + Express TS.',
       sourceTitle: 'ADBAN AI Phase 1 Architecture',
       isPinned: true,
     ),
@@ -226,8 +218,7 @@ class AdbanSampleData {
     SampleMemoryItem(
       id: 'mem-5',
       category: MemoryCategory.preference,
-      content:
-          'Allergy / medical reminder preference (Sample sensitive item awaiting policy review).',
+      content: 'Allergy / medical reminder preference (Sample sensitive item awaiting policy review).',
       sourceTitle: 'Sensitive Consent Demo',
       isSensitive: true,
     ),

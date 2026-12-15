@@ -167,7 +167,10 @@ class AdbanTheme {
         filled: true,
         fillColor: AdbanColors.darkSurfaceElevated,
         hintStyle: const TextStyle(color: AdbanColors.darkTextSecondary),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AdbanColors.darkBorder),
@@ -178,7 +181,10 @@ class AdbanTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AdbanColors.darkPrimary, width: 1.5),
+          borderSide: const BorderSide(
+            color: AdbanColors.darkPrimary,
+            width: 1.5,
+          ),
         ),
       ),
       appBarTheme: const AppBarTheme(
@@ -230,7 +236,10 @@ class AdbanTheme {
         filled: true,
         fillColor: AdbanColors.lightSurfaceElevated,
         hintStyle: const TextStyle(color: AdbanColors.lightTextSecondary),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AdbanColors.lightBorder),
@@ -241,7 +250,10 @@ class AdbanTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AdbanColors.lightPrimary, width: 1.5),
+          borderSide: const BorderSide(
+            color: AdbanColors.lightPrimary,
+            width: 1.5,
+          ),
         ),
       ),
       appBarTheme: const AppBarTheme(

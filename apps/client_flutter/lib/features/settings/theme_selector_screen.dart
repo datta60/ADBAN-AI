@@ -83,7 +83,9 @@ class ThemeSelectorScreen extends ConsumerWidget {
                           decoration: BoxDecoration(
                             color: opt.bgPreview,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: theme.colorScheme.outline),
+                            border: Border.all(
+                              color: theme.colorScheme.outline,
+                            ),
                           ),
                           child: Container(
                             padding: const EdgeInsets.all(6),
@@ -107,7 +109,9 @@ class ThemeSelectorScreen extends ConsumerWidget {
                                   width: 44,
                                   height: 4,
                                   decoration: BoxDecoration(
-                                    color: opt.textPreview.withValues(alpha: 0.5),
+                                    color: opt.textPreview.withValues(
+                                      alpha: 0.5,
+                                    ),
                                     borderRadius: BorderRadius.circular(99),
                                   ),
                                 ),
@@ -120,7 +124,10 @@ class ThemeSelectorScreen extends ConsumerWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(opt.title, style: theme.textTheme.titleMedium),
+                              Text(
+                                opt.title,
+                                style: theme.textTheme.titleMedium,
+                              ),
                               const SizedBox(height: 4),
                               Text(opt.desc, style: theme.textTheme.bodyMedium),
                             ],

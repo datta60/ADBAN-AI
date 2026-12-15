@@ -8,12 +8,10 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_settings_provider.dart';
 import '../../core/widgets/adban_card.dart';
 import '../../core/widgets/adban_logo.dart';
+import '../auth/auth_provider.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
-  const SplashScreen({
-    super.key,
-    this.autoNavigate = true,
-  });
+  const SplashScreen({super.key, this.autoNavigate = true});
 
   final bool autoNavigate;
 
@@ -36,9 +34,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       duration: const Duration(milliseconds: 850),
     );
     _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
-    _scale = Tween<double>(begin: 0.92, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
+    _scale = Tween<double>(
+      begin: 0.92,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
     _controller.forward();
 
     if (widget.autoNavigate) {
@@ -49,7 +48,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   void _navigateNext() {
     if (!mounted) return;
     final done = ref.read(appSettingsProvider).onboardingCompleted;
-    context.go(done ? '/dashboard' : '/onboarding');
+    final canAccess = ref.read(authProvider).canAccessWorkspace;
+    if (!done) {
+      context.go('/onboarding');
+      return;
+    }
+    context.go(canAccess ? '/dashboard' : '/auth/login');
   }
 
   @override

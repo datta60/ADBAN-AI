@@ -10,11 +10,16 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
 const SENSITIVE_KEYS = new Set([
   'authorization',
   'token',
+  'accesstoken',
+  'refreshtoken',
   'password',
+  'passwordhash',
   'secret',
   'apikey',
   'api_key',
   'mongodb_uri',
+  'jwt_access_secret',
+  'jwt_refresh_secret',
 ]);
 
 function redactValue(value: unknown): unknown {

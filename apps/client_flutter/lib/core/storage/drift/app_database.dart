@@ -45,9 +45,9 @@ class AppDatabase extends _$AppDatabase {
   int get schemaVersion => 1;
 
   Future<String?> readPreference(String key) async {
-    final row = await (select(appPreferenceEntries)
-          ..where((tbl) => tbl.key.equals(key)))
-        .getSingleOrNull();
+    final row = await (select(
+      appPreferenceEntries,
+    )..where((tbl) => tbl.key.equals(key))).getSingleOrNull();
     return row?.value;
   }
 

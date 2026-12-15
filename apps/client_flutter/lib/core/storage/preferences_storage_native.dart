@@ -11,7 +11,8 @@ class DriftPreferencesStorage implements PreferencesStorage {
   Future<String?> read(String key) => _db.readPreference(key);
 
   @override
-  Future<void> write(String key, String value) => _db.writePreference(key, value);
+  Future<void> write(String key, String value) =>
+      _db.writePreference(key, value);
 }
 
 PreferencesStorage createDefaultPreferencesStorage() {

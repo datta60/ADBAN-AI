@@ -10,10 +10,7 @@ import '../../core/theme/adban_theme.dart';
 import '../../core/widgets/adban_card.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({
-    super.key,
-    this.initialPrompt,
-  });
+  const ChatScreen({super.key, this.initialPrompt});
 
   final String? initialPrompt;
 
@@ -31,7 +28,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void initState() {
     super.initState();
     _messages = List.of(AdbanSampleData.initialChatMessages);
-    if (widget.initialPrompt != null && widget.initialPrompt!.trim().isNotEmpty) {
+    if (widget.initialPrompt != null &&
+        widget.initialPrompt!.trim().isNotEmpty) {
       _inputController.text = widget.initialPrompt!.trim();
     }
   }
@@ -57,12 +55,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
 
     final replyText = switch (activeLang) {
-      SupportedLanguage.bn =>
-        'আপনার বার্তা পেয়েছি। এটি ফেজ ১ UI প্রিভিউ—লাইভ OpenAI API ও পার্সোনাল মেমোরি ধাপ ৩ ও ৫-এ যুক্ত হবে। আমি কখনো না-করা কাজকে সম্পন্ন বলে দাবি করি না।',
-      SupportedLanguage.hi =>
-        'आपका संदेश प्राप्त हुआ। यह चरण 1 UI प्रीव्यू है—लाइव OpenAI API और मेमोरी चरण 3 व 5 में जुड़ेंगे। मैं बिना निष्पादित कार्य को पूर्ण नहीं बताऊँगा।',
-      SupportedLanguage.en =>
-        'Message received in Phase 1 UI preview mode. Live OpenAI reasoning and tool execution connect in Phase 3+. I will never claim an unexecuted action has completed.',
+      SupportedLanguage.bn => 'আপনার বার্তা পেয়েছি। এটি ফেজ ১ UI প্রিভিউ—লাইভ OpenAI API ও পার্সোনাল মেমোরি ধাপ ৩ ও ৫-এ যুক্ত হবে। আমি কখনো না-করা কাজকে সম্পন্ন বলে দাবি করি না।',
+      SupportedLanguage.hi => 'आपका संदेश प्राप्त हुआ। यह चरण 1 UI प्रीव्यू है—लाइव OpenAI API और मेमोरी चरण 3 व 5 में जुड़ेंगे। मैं बिना निष्पादित कार्य को पूर्ण नहीं बताऊँगा।',
+      SupportedLanguage.en => 'Message received in Phase 1 UI preview mode. Live OpenAI reasoning and tool execution connect in Phase 3+. I will never claim an unexecuted action has completed.',
     };
 
     final assistantMsg = SampleChatMessage(
@@ -171,18 +166,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     final isUser = msg.sender == ChatSender.user;
 
                     return Align(
-                      alignment:
-                          isUser ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: isUser
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 660),
                         child: AdbanCard(
                           backgroundColor: isUser
-                              ? theme.colorScheme.primary
-                                  .withValues(alpha: 0.14)
+                              ? theme.colorScheme.primary.withValues(
+                                  alpha: 0.14,
+                                )
                               : theme.colorScheme.surface,
                           borderColor: isUser
-                              ? theme.colorScheme.primary
-                                  .withValues(alpha: 0.35)
+                              ? theme.colorScheme.primary.withValues(
+                                  alpha: 0.35,
+                                )
                               : theme.colorScheme.outline,
                           padding: const EdgeInsets.all(16),
                           child: Column(
@@ -221,7 +219,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                   padding: const EdgeInsets.all(12),
                                   decoration: BoxDecoration(
                                     color: theme
-                                        .colorScheme.surfaceContainerHighest,
+                                        .colorScheme
+                                        .surfaceContainerHighest,
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
                                       color: theme.colorScheme.outline,
@@ -241,7 +240,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                   padding: const EdgeInsets.all(12),
                                   decoration: BoxDecoration(
                                     color: theme
-                                        .colorScheme.surfaceContainerHighest,
+                                        .colorScheme
+                                        .surfaceContainerHighest,
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                       color: _proposalApproved
@@ -286,7 +286,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                         '${msg.proposal!.toolName} → ${msg.proposal!.target}',
                                         style: AdbanTheme.monoStyle(
                                           color: theme
-                                              .textTheme.bodyMedium!.color!,
+                                              .textTheme
+                                              .bodyMedium!
+                                              .color!,
                                         ),
                                       ),
                                       const SizedBox(height: 10),
@@ -302,7 +304,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                               onPressed: () => setState(
                                                 () => _proposalApproved = true,
                                               ),
-                                              child: const Text('Simulate Approve'),
+                                              child: const Text(
+                                                'Simulate Approve',
+                                              ),
                                             ),
                                         ],
                                       ),
@@ -324,9 +328,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
             decoration: BoxDecoration(
               color: theme.colorScheme.surface,
-              border: Border(
-                top: BorderSide(color: theme.colorScheme.outline),
-              ),
+              border: Border(top: BorderSide(color: theme.colorScheme.outline)),
             ),
             child: Center(
               child: ConstrainedBox(

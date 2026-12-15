@@ -279,4 +279,79 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get profileDeleteAccount => 'অ্যাকাউন্ট ও মেমোরি মুছুন';
+
+  @override
+  String get authLoginTitle => 'স্বাগতম';
+
+  @override
+  String get authLoginSubtitle =>
+      'আপনার ব্যক্তিগত ADBAN AI ওয়ার্কস্পেসে সাইন ইন করুন।';
+
+  @override
+  String get authRegisterTitle => 'নতুন অ্যাকাউন্ট তৈরি করুন';
+
+  @override
+  String get authRegisterSubtitle =>
+      'আপনার প্রাইভেট ADBAN AI প্রোফাইল সেট আপ করুন।';
+
+  @override
+  String get authEmailLabel => 'ইমেইল ঠিকানা';
+
+  @override
+  String get authPasswordLabel => 'পাসওয়ার্ড';
+
+  @override
+  String get authDisplayNameLabel => 'পূর্ণ নাম';
+
+  @override
+  String get authConfirmPasswordLabel => 'পাসওয়ার্ড নিশ্চিত করুন';
+
+  @override
+  String get authPreferredLanguageLabel => 'পছন্দের ভাষা';
+
+  @override
+  String get authSignInButton => 'সাইন ইন';
+
+  @override
+  String get authCreateAccountButton => 'অ্যাকাউন্ট তৈরি করুন';
+
+  @override
+  String get authNoAccountPrompt => 'ADBAN AI-তে নতুন? অ্যাকাউন্ট খুলুন';
+
+  @override
+  String get authHaveAccountPrompt => 'আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন করুন';
+
+  @override
+  String get authPreviewOffline => 'অফলাইন UI প্রিভিউ (ধাপ ১ মোড)';
+
+  @override
+  String get authLogoutButton => 'সাইন আউট';
+
+  @override
+  String get authLogoutAllButton => 'সব ডিভাইস থেকে সাইন আউট';
+
+  @override
+  String get authEditProfileButton => 'প্রোফাইল সম্পাদনা';
+
+  @override
+  String get authChangePasswordButton => 'পাসওয়ার্ড পরিবর্তন';
+
+  @override
+  String get authCurrentPasswordLabel => 'বর্তমান পাসওয়ার্ড';
+
+  @override
+  String get authNewPasswordLabel => 'নতুন পাসওয়ার্ড';
+
+  @override
+  String get authPasswordRuleHint =>
+      'কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা থাকতে হবে';
+
+  @override
+  String get authInvalidEmailError => 'সঠিক ইমেইল ঠিকানা লিখুন।';
+
+  @override
+  String get authPasswordMismatchError => 'পাসওয়ার্ড দুটি মিলছে না।';
+
+  @override
+  String get authSessionBadge => 'যাচাইকৃত সেশন';
 }

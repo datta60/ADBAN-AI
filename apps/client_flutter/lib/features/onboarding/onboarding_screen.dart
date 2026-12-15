@@ -7,6 +7,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_settings_provider.dart';
 import '../../core/widgets/adban_card.dart';
 import '../../core/widgets/adban_logo.dart';
+import '../auth/auth_provider.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -27,7 +28,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _finish() async {
     await ref.read(appSettingsProvider.notifier).completeOnboarding();
-    if (mounted) context.go('/dashboard');
+    if (!mounted) return;
+    final canAccess = ref.read(authProvider).canAccessWorkspace;
+    context.go(canAccess ? '/dashboard' : '/auth/login');
   }
 
   @override
@@ -145,8 +148,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                             ),
                                             selected: settings.language == lang,
                                             onSelected: (_) => ref
-                                                .read(appSettingsProvider
-                                                    .notifier)
+                                                .read(
+                                                  appSettingsProvider.notifier,
+                                                )
                                                 .setLanguage(lang),
                                           ),
                                       ],
@@ -162,13 +166,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                             size: 16,
                                           ),
                                           label: Text(l10n.themeDark),
-                                          selected: settings.themePreference ==
+                                          selected:
+                                              settings.themePreference ==
                                               AppThemePreference.dark,
                                           onSelected: (_) => ref
                                               .read(
-                                                  appSettingsProvider.notifier)
+                                                appSettingsProvider.notifier,
+                                              )
                                               .setThemePreference(
-                                                  AppThemePreference.dark),
+                                                AppThemePreference.dark,
+                                              ),
                                         ),
                                         ChoiceChip(
                                           avatar: const Icon(
@@ -176,13 +183,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                             size: 16,
                                           ),
                                           label: Text(l10n.themeLight),
-                                          selected: settings.themePreference ==
+                                          selected:
+                                              settings.themePreference ==
                                               AppThemePreference.light,
                                           onSelected: (_) => ref
                                               .read(
-                                                  appSettingsProvider.notifier)
+                                                appSettingsProvider.notifier,
+                                              )
                                               .setThemePreference(
-                                                  AppThemePreference.light),
+                                                AppThemePreference.light,
+                                              ),
                                         ),
                                       ],
                                     ),

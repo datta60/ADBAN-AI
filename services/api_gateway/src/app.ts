@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
@@ -16,17 +17,26 @@ export interface AppContext {
 
 export function createApp(env: AppEnv, logger: Logger): AppContext {
   const app = express();
-  const dbAdapter = new MongoAtlasAdapter(env.MONGODB_URI);
+  const dbAdapter = new MongoAtlasAdapter(env.MONGODB_URI, env.MONGODB_DB_NAME);
 
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(
     cors({
       origin: env.CORS_ORIGIN,
+      credentials: true,
       methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id', 'X-ADBAN-Lang'],
+      allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'X-Request-Id',
+        'X-ADBAN-Lang',
+        'X-Client-Platform',
+        'X-CSRF-Token',
+      ],
     }),
   );
+  app.use(cookieParser());
   app.use(express.json({ limit: '1mb' }));
 
   app.use(createLanguageGuard(env.DEFAULT_LANGUAGE));
@@ -43,7 +53,7 @@ export function createApp(env: AppEnv, logger: Logger): AppContext {
     });
   });
 
-  app.use(`/api/${env.API_VERSION}`, createV1Router(dbAdapter));
+  app.use(`/api/${env.API_VERSION}`, createV1Router(env, dbAdapter));
 
   app.use(notFoundHandler);
   app.use(createErrorHandler(logger));

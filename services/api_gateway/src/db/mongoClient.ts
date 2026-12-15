@@ -1,22 +1,27 @@
-/**
- * MongoDB Atlas integration structure (Phase 1 placeholder).
- *
- * Phase 1 rule: Do not provision or connect paid cloud infrastructure.
- * In Phase 2+, this adapter will initialize the MongoDB driver against
- * an explicit MONGODB_URI (starting on M0 Free Tier).
- */
-export type DatabaseConnectionState = 'not_configured' | 'disconnected' | 'connected';
+import { MongoClient, type Db } from 'mongodb';
+
+export type DatabaseConnectionState =
+  | 'not_configured'
+  | 'connecting'
+  | 'connected'
+  | 'disconnected';
 
 export interface DatabaseStatus {
   provider: 'mongodb_atlas';
   state: DatabaseConnectionState;
+  dbName?: string;
   phaseNote: string;
 }
 
 export class MongoAtlasAdapter {
   private state: DatabaseConnectionState = 'not_configured';
+  private client: MongoClient | null = null;
+  private db: Db | null = null;
 
-  constructor(private readonly mongoUri?: string) {
+  constructor(
+    private readonly mongoUri?: string,
+    private readonly dbName = 'adban_ai',
+  ) {
     this.state = mongoUri ? 'disconnected' : 'not_configured';
   }
 
@@ -25,15 +30,76 @@ export class MongoAtlasAdapter {
       this.state = 'not_configured';
       return;
     }
-    // Phase 1 keeps database connections inactive unless explicitly enabled in Phase 2+.
-    this.state = 'disconnected';
+
+    if (this.state === 'connected' && this.client && this.db) {
+      return;
+    }
+
+    this.state = 'connecting';
+    try {
+      this.client = new MongoClient(this.mongoUri, {
+        serverSelectionTimeoutMS: 5000,
+      });
+      await this.client.connect();
+      this.db = this.client.db(this.dbName);
+      await this.ensureIndexes(this.db);
+      this.state = 'connected';
+    } catch (error) {
+      this.state = 'disconnected';
+      await this.close();
+      throw error;
+    }
+  }
+
+  public async ensureIndexes(db: Db): Promise<void> {
+    const users = db.collection('users');
+    await users.createIndex({ email: 1 }, { unique: true, name: 'idx_users_email_unique' });
+
+    const sessions = db.collection('refresh_sessions');
+    await sessions.createIndex({ userId: 1 }, { name: 'idx_sessions_userId' });
+    await sessions.createIndex(
+      { tokenHash: 1 },
+      { unique: true, name: 'idx_sessions_tokenHash_unique' },
+    );
+    await sessions.createIndex(
+      { familyId: 1 },
+      { name: 'idx_sessions_familyId' },
+    );
+    await sessions.createIndex(
+      { expiresAt: 1 },
+      { expireAfterSeconds: 0, name: 'idx_sessions_expiresAt_ttl' },
+    );
+  }
+
+  public getDb(): Db {
+    if (!this.db || this.state !== 'connected') {
+      throw new Error('MongoDB database is not connected.');
+    }
+    return this.db;
+  }
+
+  public isConnected(): boolean {
+    return this.state === 'connected' && this.db !== null;
+  }
+
+  public async close(): Promise<void> {
+    if (this.client) {
+      await this.client.close();
+      this.client = null;
+    }
+    this.db = null;
+    this.state = this.mongoUri ? 'disconnected' : 'not_configured';
   }
 
   public getStatus(): DatabaseStatus {
     return {
       provider: 'mongodb_atlas',
       state: this.state,
-      phaseNote: 'Phase 1 runs in local stub mode without external cloud database provisioning.',
+      ...(this.isConnected() ? { dbName: this.dbName } : {}),
+      phaseNote:
+        this.state === 'connected'
+          ? 'Connected to MongoDB with verified auth & session indexes.'
+          : 'Database connection inactive (set MONGODB_URI to connect local or Atlas M0 MongoDB).',
     };
   }
 }

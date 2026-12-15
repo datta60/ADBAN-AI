@@ -25,7 +25,7 @@ export function createMetaRouter(): Router {
         allowedLanguageCodes: SUPPORTED_LANGUAGES,
         features: {
           uiFoundation: 'active',
-          authentication: 'planned_phase_2',
+          authentication: 'active_phase_2',
           aiChat: 'planned_phase_3',
           voiceConversation: 'planned_phase_4',
           personalMemory: 'planned_phase_5',

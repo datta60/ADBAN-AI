@@ -5,9 +5,5 @@ import 'app/adban_app.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    const ProviderScope(
-      child: AdbanAiApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: AdbanAiApp()));
 }

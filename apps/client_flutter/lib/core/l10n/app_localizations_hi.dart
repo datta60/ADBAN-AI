@@ -280,4 +280,79 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get profileDeleteAccount => 'खाता और मेमोरी हटाएं';
+
+  @override
+  String get authLoginTitle => 'पुनः स्वागत है';
+
+  @override
+  String get authLoginSubtitle =>
+      'अपने व्यक्तिगत ADBAN AI वर्कस्पेस में साइन इन करें।';
+
+  @override
+  String get authRegisterTitle => 'अपना खाता बनाएं';
+
+  @override
+  String get authRegisterSubtitle =>
+      'अपना निजी ADBAN AI इंटेलिजेंस प्रोफ़ाइल सेट करें।';
+
+  @override
+  String get authEmailLabel => 'ईमेल पता';
+
+  @override
+  String get authPasswordLabel => 'पासवर्ड';
+
+  @override
+  String get authDisplayNameLabel => 'पूरा नाम';
+
+  @override
+  String get authConfirmPasswordLabel => 'पासवर्ड की पुष्टि करें';
+
+  @override
+  String get authPreferredLanguageLabel => 'पसंदीदा भाषा';
+
+  @override
+  String get authSignInButton => 'साइन इन';
+
+  @override
+  String get authCreateAccountButton => 'खाता बनाएं';
+
+  @override
+  String get authNoAccountPrompt => 'ADBAN AI पर नए हैं? खाता बनाएं';
+
+  @override
+  String get authHaveAccountPrompt => 'पहले से खाता है? साइन इन करें';
+
+  @override
+  String get authPreviewOffline => 'ऑफ़लाइन UI प्रीव्यू (चरण 1 मोड)';
+
+  @override
+  String get authLogoutButton => 'साइन आउट';
+
+  @override
+  String get authLogoutAllButton => 'सभी डिवाइस से साइन आउट';
+
+  @override
+  String get authEditProfileButton => 'प्रोफ़ाइल संपादित करें';
+
+  @override
+  String get authChangePasswordButton => 'पासवर्ड बदलें';
+
+  @override
+  String get authCurrentPasswordLabel => 'वर्तमान पासवर्ड';
+
+  @override
+  String get authNewPasswordLabel => 'नया पासवर्ड';
+
+  @override
+  String get authPasswordRuleHint =>
+      'कम से कम 8 अक्षर, अक्षर और अंक आवश्यक हैं';
+
+  @override
+  String get authInvalidEmailError => 'कृपया मान्य ईमेल पता दर्ज करें।';
+
+  @override
+  String get authPasswordMismatchError => 'पासवर्ड मेल नहीं खाते।';
+
+  @override
+  String get authSessionBadge => 'सत्यापित सत्र';
 }

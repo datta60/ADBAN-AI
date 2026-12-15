@@ -1,23 +1,58 @@
 import 'dart:async';
 
 import 'package:adban_ai/app/adban_app.dart';
+import 'package:adban_ai/core/constants/app_constants.dart';
+import 'package:adban_ai/core/network/auth_api_client.dart';
 import 'package:adban_ai/core/providers/app_settings_provider.dart';
 import 'package:adban_ai/core/storage/preferences_storage.dart';
+import 'package:adban_ai/core/storage/secure_token_storage.dart';
+import 'package:adban_ai/features/auth/auth_provider.dart';
 import 'package:adban_ai/features/dashboard/dashboard_screen.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _TestAuthNotifier extends AuthNotifier {
+  _TestAuthNotifier(this._initialState);
+
+  final AuthState _initialState;
+
+  @override
+  AuthState build() => _initialState;
+
+  @override
+  Future<void> hydrateSession() async {}
+
+  @override
+  Future<void> logout() async {
+    state = const AuthState(status: AuthStatus.unauthenticated);
+  }
+}
+
+const _sampleAuthUser = AuthUserProfile(
+  id: 'user-1',
+  email: 'arnob@adban.ai',
+  displayName: 'Arnob Datta',
+  language: SupportedLanguage.en,
+  theme: AppThemePreference.dark,
+);
 
 Widget _buildTestApp({
   String initialLocation = '/dashboard',
   bool splashAutoNavigate = false,
   Future<bool> Function()? healthChecker,
+  AuthState authState = const AuthState(
+    status: AuthStatus.authenticated,
+    user: _sampleAuthUser,
+  ),
 }) {
   return ProviderScope(
     overrides: [
       preferencesStorageProvider.overrideWithValue(
         InMemoryPreferencesStorage(),
       ),
+      secureTokenStorageProvider.overrideWithValue(InMemoryTokenStorage()),
+      authProvider.overrideWith(() => _TestAuthNotifier(authState)),
       if (healthChecker != null)
         backendHealthCheckerProvider.overrideWithValue(healthChecker),
     ],
@@ -72,6 +107,7 @@ void main() {
     await tester.tap(find.text('Profile').first);
     await tester.pumpAndSettle();
     expect(find.text('Profile & Devices'), findsOneWidget);
+    expect(find.text('arnob@adban.ai'), findsOneWidget);
   });
 
   testWidgets('Language selector switches strictly between en, bn, and hi', (
@@ -151,5 +187,56 @@ void main() {
 
     expect(callCount, 2);
     expect(find.text('Backend Connected · API Health OK'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Unauthenticated user redirects to Login screen with en/bn/hi support',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(
+        _buildTestApp(
+          initialLocation: '/dashboard',
+          authState: const AuthState(status: AuthStatus.unauthenticated),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Welcome Back'), findsOneWidget);
+      expect(find.text('Sign In'), findsOneWidget);
+
+      await tester.tap(find.text('BN'));
+      await tester.pumpAndSettle();
+      expect(find.text('স্বাগতম'), findsOneWidget);
+
+      await tester.tap(find.text('HI'));
+      await tester.pumpAndSettle();
+      expect(find.text('पुनः स्वागत है'), findsOneWidget);
+
+      await tester.tap(find.text('EN'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('New to ADBAN AI? Create an account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Create Your Account'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Authenticated profile sign out redirects to Login screen', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    await tester.pumpWidget(_buildTestApp(initialLocation: '/profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Authenticated Session'), findsOneWidget);
+    await tester.tap(find.text('Sign Out'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome Back'), findsOneWidget);
   });
 }

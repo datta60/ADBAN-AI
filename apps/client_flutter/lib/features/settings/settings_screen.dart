@@ -38,13 +38,11 @@ class SettingsScreen extends ConsumerWidget {
                       ListTile(
                         leading: const Icon(Icons.palette_outlined),
                         title: Text(l10n.settingsAppearance),
-                        subtitle: Text(
-                          switch (settings.themePreference) {
-                            AppThemePreference.dark => l10n.themeDark,
-                            AppThemePreference.light => l10n.themeLight,
-                            AppThemePreference.system => l10n.themeSystem,
-                          },
-                        ),
+                        subtitle: Text(switch (settings.themePreference) {
+                          AppThemePreference.dark => l10n.themeDark,
+                          AppThemePreference.light => l10n.themeLight,
+                          AppThemePreference.system => l10n.themeSystem,
+                        }),
                         trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () => context.go('/settings/theme'),
                       ),
@@ -107,7 +105,8 @@ class SettingsScreen extends ConsumerWidget {
                         contentPadding: EdgeInsets.zero,
                         title: Text(l10n.settingsBanglishMode),
                         subtitle: Text(l10n.settingsBanglishDesc),
-                        value: settings.banglishMode ==
+                        value:
+                            settings.banglishMode ==
                             BanglishResponseMode.banglaScript,
                         onChanged: (val) => notifier.setBanglishMode(
                           val

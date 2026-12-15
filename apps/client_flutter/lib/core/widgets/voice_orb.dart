@@ -5,12 +5,7 @@ import 'package:material_ui/material_ui.dart';
 enum VoiceOrbMode { idle, listening, thinking, speaking }
 
 class VoiceOrb extends StatefulWidget {
-  const VoiceOrb({
-    super.key,
-    required this.mode,
-    this.size = 220,
-    this.onTap,
-  });
+  const VoiceOrb({super.key, required this.mode, this.size = 220, this.onTap});
 
   final VoiceOrbMode mode;
   final double size;
@@ -108,8 +103,9 @@ class _VoiceOrbPainter extends CustomPainter {
       final ringPaint = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.4
-        ..color = (i.isEven ? primary : secondary)
-            .withValues(alpha: 0.25 - i * 0.06);
+        ..color = (i.isEven ? primary : secondary).withValues(
+          alpha: 0.25 - i * 0.06,
+        );
       canvas.drawCircle(center, maxR * ringScale, ringPaint);
     }
 
@@ -119,7 +115,8 @@ class _VoiceOrbPainter extends CustomPainter {
     for (var i = 0; i <= segments; i++) {
       final angle = (i / segments) * math.pi * 2;
       final waveFreq = mode == VoiceOrbMode.thinking ? 6 : 4;
-      final harmonic = math.sin(angle * waveFreq + theta * 2) *
+      final harmonic =
+          math.sin(angle * waveFreq + theta * 2) *
           math.cos(angle * 2 - theta) *
           amplitude;
       final r = maxR * (0.58 + harmonic);

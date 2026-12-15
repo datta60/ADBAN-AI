@@ -277,4 +277,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDeleteAccount => 'Delete Account & Memories';
+
+  @override
+  String get authLoginTitle => 'Welcome Back';
+
+  @override
+  String get authLoginSubtitle =>
+      'Sign in to your personal ADBAN AI workspace.';
+
+  @override
+  String get authRegisterTitle => 'Create Your Account';
+
+  @override
+  String get authRegisterSubtitle =>
+      'Set up your private ADBAN AI intelligence profile.';
+
+  @override
+  String get authEmailLabel => 'Email Address';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authDisplayNameLabel => 'Full Name';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm Password';
+
+  @override
+  String get authPreferredLanguageLabel => 'Preferred Language';
+
+  @override
+  String get authSignInButton => 'Sign In';
+
+  @override
+  String get authCreateAccountButton => 'Create Account';
+
+  @override
+  String get authNoAccountPrompt => 'New to ADBAN AI? Create an account';
+
+  @override
+  String get authHaveAccountPrompt => 'Already have an account? Sign in';
+
+  @override
+  String get authPreviewOffline => 'Preview UI Offline (Phase 1 Mode)';
+
+  @override
+  String get authLogoutButton => 'Sign Out';
+
+  @override
+  String get authLogoutAllButton => 'Sign Out All Devices';
+
+  @override
+  String get authEditProfileButton => 'Edit Profile';
+
+  @override
+  String get authChangePasswordButton => 'Change Password';
+
+  @override
+  String get authCurrentPasswordLabel => 'Current Password';
+
+  @override
+  String get authNewPasswordLabel => 'New Password';
+
+  @override
+  String get authPasswordRuleHint =>
+      'At least 8 characters with letters and numbers';
+
+  @override
+  String get authInvalidEmailError => 'Please enter a valid email address.';
+
+  @override
+  String get authPasswordMismatchError => 'Passwords do not match.';
+
+  @override
+  String get authSessionBadge => 'Authenticated Session';
 }

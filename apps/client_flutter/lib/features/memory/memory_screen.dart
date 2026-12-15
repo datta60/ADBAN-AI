@@ -32,10 +32,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.actionEdit),
-        content: TextField(
-          controller: controller,
-          maxLines: 3,
-        ),
+        content: TextField(controller: controller, maxLines: 3),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -66,7 +63,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
     final theme = Theme.of(context);
 
     final filtered = _memories.where((m) {
-      if (_categoryFilter != null && m.category != _categoryFilter) return false;
+      if (_categoryFilter != null && m.category != _categoryFilter) {
+        return false;
+      }
       if (_query.isEmpty) return true;
       return m.content.toLowerCase().contains(_query.toLowerCase());
     }).toList();
@@ -193,8 +192,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
                               onPressed: () {
                                 setState(() {
                                   final idx = _memories.indexOf(mem);
-                                  _memories[idx] =
-                                      mem.copyWith(isPinned: !mem.isPinned);
+                                  _memories[idx] = mem.copyWith(
+                                    isPinned: !mem.isPinned,
+                                  );
                                 });
                               },
                               icon: Icon(

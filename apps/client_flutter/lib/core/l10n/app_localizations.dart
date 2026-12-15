@@ -609,6 +609,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete Account & Memories'**
   String get profileDeleteAccount;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get authLoginTitle;
+
+  /// No description provided for @authLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your personal ADBAN AI workspace.'**
+  String get authLoginSubtitle;
+
+  /// No description provided for @authRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your Account'**
+  String get authRegisterTitle;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your private ADBAN AI intelligence profile.'**
+  String get authRegisterSubtitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authDisplayNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get authDisplayNameLabel;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authPreferredLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Language'**
+  String get authPreferredLanguageLabel;
+
+  /// No description provided for @authSignInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignInButton;
+
+  /// No description provided for @authCreateAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authCreateAccountButton;
+
+  /// No description provided for @authNoAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'New to ADBAN AI? Create an account'**
+  String get authNoAccountPrompt;
+
+  /// No description provided for @authHaveAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccountPrompt;
+
+  /// No description provided for @authPreviewOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview UI Offline (Phase 1 Mode)'**
+  String get authPreviewOffline;
+
+  /// No description provided for @authLogoutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get authLogoutButton;
+
+  /// No description provided for @authLogoutAllButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out All Devices'**
+  String get authLogoutAllButton;
+
+  /// No description provided for @authEditProfileButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get authEditProfileButton;
+
+  /// No description provided for @authChangePasswordButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get authChangePasswordButton;
+
+  /// No description provided for @authCurrentPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get authCurrentPasswordLabel;
+
+  /// No description provided for @authNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get authNewPasswordLabel;
+
+  /// No description provided for @authPasswordRuleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters with letters and numbers'**
+  String get authPasswordRuleHint;
+
+  /// No description provided for @authInvalidEmailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get authInvalidEmailError;
+
+  /// No description provided for @authPasswordMismatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get authPasswordMismatchError;
+
+  /// No description provided for @authSessionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticated Session'**
+  String get authSessionBadge;
 }
 
 class _AppLocalizationsDelegate
