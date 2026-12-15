@@ -89,6 +89,34 @@ export class MongoAtlasAdapter {
       { userId: 1, createdAt: -1 },
       { name: 'idx_messages_user_created' },
     );
+
+    const memories = db.collection('memories');
+    await memories.createIndex(
+      { userId: 1, status: 1, isPinned: -1, updatedAt: -1 },
+      { name: 'idx_memories_user_status' },
+    );
+    await memories.createIndex(
+      { userId: 1, normalizedKey: 1, status: 1 },
+      { name: 'idx_memories_user_normkey' },
+    );
+    await memories.createIndex(
+      { userId: 1, category: 1, status: 1 },
+      { name: 'idx_memories_user_category' },
+    );
+    await memories.createIndex(
+      { expiresAt: 1 },
+      {
+        expireAfterSeconds: 0,
+        partialFilterExpression: { expiresAt: { $type: 'date' } },
+        name: 'idx_memories_expiresAt_ttl',
+      },
+    );
+
+    const memorySettings = db.collection('memory_settings');
+    await memorySettings.createIndex(
+      { userId: 1 },
+      { unique: true, name: 'idx_memory_settings_user_unique' },
+    );
   }
 
   public getDb(): Db {

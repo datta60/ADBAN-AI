@@ -1,3 +1,4 @@
+import type { Logger } from '../../config/logger';
 import type { SupportedLanguage } from '../../core/constants';
 import { NotFoundError, ServiceUnavailableError } from '../../core/errors';
 import type { MongoAtlasAdapter } from '../../db/mongoClient';
@@ -6,6 +7,8 @@ import {
   toPublicConversation,
   type PublicConversation,
 } from '../../db/repositories/conversation.repository';
+import { MemoryRepository } from '../../db/repositories/memory.repository';
+import { MemorySettingsRepository } from '../../db/repositories/memorySettings.repository';
 import {
   MessageRepository,
   toPublicMessage,
@@ -14,6 +17,11 @@ import {
 } from '../../db/repositories/message.repository';
 import { UserRepository } from '../../db/repositories/user.repository';
 import type { IAIProvider } from '../ai/ai.provider';
+import { MemoryIngestionService } from '../memory/memory.extractor';
+import {
+  MongoMemoryRetriever,
+  type IMemoryRetriever,
+} from '../memory/memory.retriever';
 
 function buildDefaultTitle(content: string): string {
   const normalized = content.replace(/\s+/g, ' ').trim();
@@ -25,6 +33,11 @@ export class ChatService {
   constructor(
     private readonly dbAdapter: MongoAtlasAdapter,
     private readonly aiProvider: IAIProvider,
+    private readonly options?: {
+      logger?: Logger;
+      memoryRetriever?: IMemoryRetriever;
+      memoryIngestion?: MemoryIngestionService;
+    },
   ) {}
 
   private getRepos() {
@@ -36,6 +49,8 @@ export class ChatService {
       users: new UserRepository(db),
       conversations: new ConversationRepository(db),
       messages: new MessageRepository(db),
+      memories: new MemoryRepository(db),
+      memorySettings: new MemorySettingsRepository(db),
     };
   }
 
@@ -153,8 +168,15 @@ export class ChatService {
     conversation: PublicConversation;
     userMessage: PublicMessage;
     assistantMessage: PublicMessage;
+    memoryEvents?: { savedCount: number; pendingConsentCount: number };
   }> {
-    const { users, conversations, messages } = this.getRepos();
+    const {
+      users,
+      conversations,
+      messages,
+      memories,
+      memorySettings,
+    } = this.getRepos();
     const userDoc = await users.findById(input.userId);
     const personality = {
       proactivityLevel: userDoc?.preferences.proactivityLevel ?? 'balanced',
@@ -178,6 +200,28 @@ export class ChatService {
       ? await messages.listRecentContext(existingConvId, input.userId, 16)
       : [];
 
+    // Retrieve personal memories safely; retrieval errors must never break chat.
+    let memoryContext = '';
+    try {
+      const retriever =
+        this.options?.memoryRetriever ??
+        new MongoMemoryRetriever(memories, memorySettings);
+      const retrieved = await retriever.retrieve({
+        userId: input.userId,
+        query: input.content,
+        language: input.language,
+      });
+      memoryContext = retrieved.formattedContext;
+    } catch (error) {
+      this.options?.logger?.warn(
+        'Personal memory retrieval skipped due to error.',
+        {
+          userId: input.userId,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        },
+      );
+    }
+
     // Generate AI reply before persisting records so AI failures leave zero
     // orphaned conversations or partial message turns in MongoDB.
     const aiResult = await this.aiProvider.generateReply({
@@ -185,6 +229,9 @@ export class ChatService {
       conversationId: existingConvId ?? 'new',
       language: input.language,
       messages: [
+        ...(memoryContext
+          ? [{ role: 'system' as const, content: memoryContext }]
+          : []),
         ...contextHistory.map((m) => ({
           role: m.role,
           content: m.content,
@@ -236,10 +283,43 @@ export class ChatService {
         2,
       )) ?? conv;
 
+    // Extract personal memories only after a successful turn; never fail the reply.
+    let memoryEvents:
+      | { savedCount: number; pendingConsentCount: number }
+      | undefined;
+    try {
+      const ingestion =
+        this.options?.memoryIngestion ??
+        new MemoryIngestionService(memories, memorySettings);
+      const outcome = await ingestion.ingestFromTurn({
+        userId: input.userId,
+        text: input.content,
+        language: input.language,
+        sourceType: inputMode === 'voice' ? 'voice' : 'chat',
+        conversationId: convId,
+        messageId: userMsgDoc._id.toHexString(),
+      });
+      if (outcome.saved.length > 0 || outcome.pendingConsent.length > 0) {
+        memoryEvents = {
+          savedCount: outcome.saved.length,
+          pendingConsentCount: outcome.pendingConsent.length,
+        };
+      }
+    } catch (error) {
+      this.options?.logger?.warn(
+        'Post-turn personal memory extraction skipped due to error.',
+        {
+          userId: input.userId,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        },
+      );
+    }
+
     return {
       conversation: toPublicConversation(updatedConv),
       userMessage: toPublicMessage(userMsgDoc),
       assistantMessage: toPublicMessage(assistantMsgDoc),
+      ...(memoryEvents ? { memoryEvents } : {}),
     };
   }
 }

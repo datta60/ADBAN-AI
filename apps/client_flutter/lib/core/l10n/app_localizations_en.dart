@@ -425,4 +425,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatHistoryEmpty => 'No conversations yet.';
+
+  @override
+  String get memoryActiveCountLabel => 'Active';
+
+  @override
+  String get memoryPendingCountLabel => 'Pending Review';
+
+  @override
+  String get memoryAddButton => 'Add Memory';
+
+  @override
+  String get memorySettingsButton => 'Privacy Settings';
+
+  @override
+  String get memoryClearAllButton => 'Clear All';
+
+  @override
+  String get memoryClearAllTitle => 'Clear All Memories';
+
+  @override
+  String get memoryClearAllConfirm =>
+      'Permanently delete all your saved and pending memories? Your privacy settings will be kept.';
+
+  @override
+  String get memoryDeleteConfirm =>
+      'Permanently delete this memory? It will not be used in future AI responses.';
+
+  @override
+  String get memoryEmptyTitle => 'No personal memories yet';
+
+  @override
+  String get memoryEmptySubtitle =>
+      'Memories you save or approve will appear here to personalize ADBAN AI.';
+
+  @override
+  String get memoryLoadMore => 'Load More';
+
+  @override
+  String get memoryPendingSectionTitle => 'Pending Consent Review';
+
+  @override
+  String get memoryPendingSensitiveHidden =>
+      'Sensitive personal detail awaiting your explicit approval';
+
+  @override
+  String get memoryCreateTitle => 'Add Personal Memory';
+
+  @override
+  String get memoryContentHint => 'Write something helpful to remember...';
+
+  @override
+  String get memoryCategoryLabel => 'Category';
+
+  @override
+  String get memorySettingsTitle => 'Memory Privacy Settings';
+
+  @override
+  String get memorySettingEnabled => 'Enable Personal Memory';
+
+  @override
+  String get memorySettingEnabledDesc =>
+      'Allow ADBAN AI to remember approved context across conversations.';
+
+  @override
+  String get memorySettingAutoExtract => 'Automatic Memory Extraction';
+
+  @override
+  String get memorySettingAutoExtractDesc =>
+      'Automatically extract non-sensitive preferences and facts from your chats.';
+
+  @override
+  String get memorySettingAskSensitive => 'Ask Before Saving Sensitive Info';
+
+  @override
+  String get memorySettingAskSensitiveDesc =>
+      'Route sensitive personal details to pending review instead of saving automatically.';
+
+  @override
+  String get memorySettingRetention => 'Retention Period';
+
+  @override
+  String get memoryRetentionForever => 'Keep until deleted';
+
+  @override
+  String get memoryRetention30 => '30 days';
+
+  @override
+  String get memoryRetention90 => '90 days';
+
+  @override
+  String get memoryRetention365 => '365 days';
+
+  @override
+  String get memoryCatProfile => 'Profile';
+
+  @override
+  String get memoryCatPreference => 'Preference';
+
+  @override
+  String get memoryCatRoutine => 'Routine';
+
+  @override
+  String get memoryCatProject => 'Project';
+
+  @override
+  String get memoryCatFact => 'Fact';
 }

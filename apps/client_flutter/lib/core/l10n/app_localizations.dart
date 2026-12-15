@@ -891,6 +891,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No conversations yet.'**
   String get chatHistoryEmpty;
+
+  /// No description provided for @memoryActiveCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get memoryActiveCountLabel;
+
+  /// No description provided for @memoryPendingCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Review'**
+  String get memoryPendingCountLabel;
+
+  /// No description provided for @memoryAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Memory'**
+  String get memoryAddButton;
+
+  /// No description provided for @memorySettingsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Settings'**
+  String get memorySettingsButton;
+
+  /// No description provided for @memoryClearAllButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get memoryClearAllButton;
+
+  /// No description provided for @memoryClearAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Memories'**
+  String get memoryClearAllTitle;
+
+  /// No description provided for @memoryClearAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete all your saved and pending memories? Your privacy settings will be kept.'**
+  String get memoryClearAllConfirm;
+
+  /// No description provided for @memoryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete this memory? It will not be used in future AI responses.'**
+  String get memoryDeleteConfirm;
+
+  /// No description provided for @memoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal memories yet'**
+  String get memoryEmptyTitle;
+
+  /// No description provided for @memoryEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories you save or approve will appear here to personalize ADBAN AI.'**
+  String get memoryEmptySubtitle;
+
+  /// No description provided for @memoryLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More'**
+  String get memoryLoadMore;
+
+  /// No description provided for @memoryPendingSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Consent Review'**
+  String get memoryPendingSectionTitle;
+
+  /// No description provided for @memoryPendingSensitiveHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive personal detail awaiting your explicit approval'**
+  String get memoryPendingSensitiveHidden;
+
+  /// No description provided for @memoryCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Personal Memory'**
+  String get memoryCreateTitle;
+
+  /// No description provided for @memoryContentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something helpful to remember...'**
+  String get memoryContentHint;
+
+  /// No description provided for @memoryCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get memoryCategoryLabel;
+
+  /// No description provided for @memorySettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Privacy Settings'**
+  String get memorySettingsTitle;
+
+  /// No description provided for @memorySettingEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Personal Memory'**
+  String get memorySettingEnabled;
+
+  /// No description provided for @memorySettingEnabledDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow ADBAN AI to remember approved context across conversations.'**
+  String get memorySettingEnabledDesc;
+
+  /// No description provided for @memorySettingAutoExtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic Memory Extraction'**
+  String get memorySettingAutoExtract;
+
+  /// No description provided for @memorySettingAutoExtractDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically extract non-sensitive preferences and facts from your chats.'**
+  String get memorySettingAutoExtractDesc;
+
+  /// No description provided for @memorySettingAskSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Before Saving Sensitive Info'**
+  String get memorySettingAskSensitive;
+
+  /// No description provided for @memorySettingAskSensitiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Route sensitive personal details to pending review instead of saving automatically.'**
+  String get memorySettingAskSensitiveDesc;
+
+  /// No description provided for @memorySettingRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention Period'**
+  String get memorySettingRetention;
+
+  /// No description provided for @memoryRetentionForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep until deleted'**
+  String get memoryRetentionForever;
+
+  /// No description provided for @memoryRetention30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get memoryRetention30;
+
+  /// No description provided for @memoryRetention90.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get memoryRetention90;
+
+  /// No description provided for @memoryRetention365.
+  ///
+  /// In en, this message translates to:
+  /// **'365 days'**
+  String get memoryRetention365;
+
+  /// No description provided for @memoryCatProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get memoryCatProfile;
+
+  /// No description provided for @memoryCatPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Preference'**
+  String get memoryCatPreference;
+
+  /// No description provided for @memoryCatRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get memoryCatRoutine;
+
+  /// No description provided for @memoryCatProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get memoryCatProject;
+
+  /// No description provided for @memoryCatFact.
+  ///
+  /// In en, this message translates to:
+  /// **'Fact'**
+  String get memoryCatFact;
 }
 
 class _AppLocalizationsDelegate

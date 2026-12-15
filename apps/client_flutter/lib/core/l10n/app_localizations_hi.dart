@@ -430,4 +430,111 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatHistoryEmpty => 'अभी तक कोई बातचीत नहीं है।';
+
+  @override
+  String get memoryActiveCountLabel => 'सक्रिय';
+
+  @override
+  String get memoryPendingCountLabel => 'समीक्षा लंबित';
+
+  @override
+  String get memoryAddButton => 'मेमोरी जोड़ें';
+
+  @override
+  String get memorySettingsButton => 'गोपनीयता सेटिंग्स';
+
+  @override
+  String get memoryClearAllButton => 'सभी हटाएं';
+
+  @override
+  String get memoryClearAllTitle => 'सभी मेमोरी हटाएं';
+
+  @override
+  String get memoryClearAllConfirm =>
+      'क्या आप अपनी सभी सहेजी गई और लंबित मेमोरी स्थायी रूप से हटाना चाहते हैं? आपकी गोपनीयता सेटिंग्स सुरक्षित रहेंगी।';
+
+  @override
+  String get memoryDeleteConfirm =>
+      'क्या आप इस मेमोरी को स्थायी रूप से हटाना चाहते हैं? भविष्य के AI उत्तरों में इसका उपयोग नहीं होगा।';
+
+  @override
+  String get memoryEmptyTitle => 'अभी तक कोई व्यक्तिगत मेमोरी नहीं है';
+
+  @override
+  String get memoryEmptySubtitle =>
+      'आपके द्वारा सहेजी या स्वीकृत मेमोरी यहां दिखाई देंगी।';
+
+  @override
+  String get memoryLoadMore => 'और लोड करें';
+
+  @override
+  String get memoryPendingSectionTitle => 'सहमति समीक्षा';
+
+  @override
+  String get memoryPendingSensitiveHidden =>
+      'संवेदनशील व्यक्तिगत जानकारी आपकी स्पष्ट स्वीकृति की प्रतीक्षा में है';
+
+  @override
+  String get memoryCreateTitle => 'व्यक्तिगत मेमोरी जोड़ें';
+
+  @override
+  String get memoryContentHint => 'याद रखने के लिए उपयोगी जानकारी लिखें...';
+
+  @override
+  String get memoryCategoryLabel => 'श्रेणी';
+
+  @override
+  String get memorySettingsTitle => 'मेमोरी गोपनीयता सेटिंग्स';
+
+  @override
+  String get memorySettingEnabled => 'व्यक्तिगत मेमोरी सक्षम करें';
+
+  @override
+  String get memorySettingEnabledDesc =>
+      'ADBAN AI को बातचीत के बीच स्वीकृत संदर्भ याद रखने की अनुमति दें।';
+
+  @override
+  String get memorySettingAutoExtract => 'स्वचालित मेमोरी संग्रह';
+
+  @override
+  String get memorySettingAutoExtractDesc =>
+      'आपकी चैट से गैर-संवेदनशील पसंद और तथ्य स्वचालित रूप से सहेजें।';
+
+  @override
+  String get memorySettingAskSensitive =>
+      'संवेदनशील जानकारी सहेजने से पहले पूछें';
+
+  @override
+  String get memorySettingAskSensitiveDesc =>
+      'संवेदनशील व्यक्तिगत विवरण को स्वचालित रूप से सहेजने के बजाय समीक्षा में भेजें।';
+
+  @override
+  String get memorySettingRetention => 'संरक्षण अवधि';
+
+  @override
+  String get memoryRetentionForever => 'हटाने तक रखें';
+
+  @override
+  String get memoryRetention30 => '30 दिन';
+
+  @override
+  String get memoryRetention90 => '90 दिन';
+
+  @override
+  String get memoryRetention365 => '365 दिन';
+
+  @override
+  String get memoryCatProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get memoryCatPreference => 'पसंद';
+
+  @override
+  String get memoryCatRoutine => 'दिनचर्या';
+
+  @override
+  String get memoryCatProject => 'प्रोजेक्ट';
+
+  @override
+  String get memoryCatFact => 'तथ्य';
 }

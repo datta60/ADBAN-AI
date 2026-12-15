@@ -427,4 +427,111 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chatHistoryEmpty => 'এখনো কোনো কথোপকথন নেই।';
+
+  @override
+  String get memoryActiveCountLabel => 'সক্রিয়';
+
+  @override
+  String get memoryPendingCountLabel => 'অনুমোদনের অপেক্ষায়';
+
+  @override
+  String get memoryAddButton => 'মেমরি যোগ করুন';
+
+  @override
+  String get memorySettingsButton => 'গোপনীয়তা সেটিংস';
+
+  @override
+  String get memoryClearAllButton => 'সব মুছুন';
+
+  @override
+  String get memoryClearAllTitle => 'সব মেমরি মুছে ফেলুন';
+
+  @override
+  String get memoryClearAllConfirm =>
+      'আপনার সংরক্ষিত এবং অপেক্ষমাণ সব মেমরি স্থায়ীভাবে মুছে ফেলবেন? আপনার গোপনীয়তা সেটিংস সংরক্ষিত থাকবে।';
+
+  @override
+  String get memoryDeleteConfirm =>
+      'এই মেমরিটি স্থায়ীভাবে মুছে ফেলবেন? ভবিষ্যতের AI উত্তরে এটি আর ব্যবহৃত হবে না।';
+
+  @override
+  String get memoryEmptyTitle => 'এখনো কোনো ব্যক্তিগত মেমরি নেই';
+
+  @override
+  String get memoryEmptySubtitle =>
+      'আপনার সংরক্ষিত বা অনুমোদিত মেমরিগুলো এখানে দেখা যাবে।';
+
+  @override
+  String get memoryLoadMore => 'আরও লোড করুন';
+
+  @override
+  String get memoryPendingSectionTitle => 'সম্মতি পর্যালোচনা';
+
+  @override
+  String get memoryPendingSensitiveHidden =>
+      'সংবেদনশীল ব্যক্তিগত তথ্য আপনার অনুমোদনের অপেক্ষায় রয়েছে';
+
+  @override
+  String get memoryCreateTitle => 'ব্যক্তিগত মেমরি যোগ করুন';
+
+  @override
+  String get memoryContentHint => 'মনে রাখার মতো সহায়ক তথ্য লিখুন...';
+
+  @override
+  String get memoryCategoryLabel => 'বিভাগ';
+
+  @override
+  String get memorySettingsTitle => 'মেমরি গোপনীয়তা সেটিংস';
+
+  @override
+  String get memorySettingEnabled => 'ব্যক্তিগত মেমরি চালু করুন';
+
+  @override
+  String get memorySettingEnabledDesc =>
+      'কথোপকথন জুড়ে অনুমোদিত তথ্য মনে রাখার অনুমতি দিন।';
+
+  @override
+  String get memorySettingAutoExtract => 'স্বয়ংক্রিয় মেমরি সংগ্রহ';
+
+  @override
+  String get memorySettingAutoExtractDesc =>
+      'আপনার আলাপ থেকে অ-সংবেদনশীল পছন্দ ও তথ্য স্বয়ংক্রিয়ভাবে সংগ্রহ করুন।';
+
+  @override
+  String get memorySettingAskSensitive =>
+      'সংবেদনশীল তথ্য সংরক্ষণের আগে জিজ্ঞাসা করুন';
+
+  @override
+  String get memorySettingAskSensitiveDesc =>
+      'সংবেদনশীল ব্যক্তিগত তথ্য স্বয়ংক্রিয়ভাবে সংরক্ষণ না করে অনুমোদনের জন্য পাঠান।';
+
+  @override
+  String get memorySettingRetention => 'সংরক্ষণ সময়কাল';
+
+  @override
+  String get memoryRetentionForever => 'মুছে না ফেলা পর্যন্ত রাখুন';
+
+  @override
+  String get memoryRetention30 => '৩০ দিন';
+
+  @override
+  String get memoryRetention90 => '৯০ দিন';
+
+  @override
+  String get memoryRetention365 => '৩৬৫ দিন';
+
+  @override
+  String get memoryCatProfile => 'প্রোফাইল';
+
+  @override
+  String get memoryCatPreference => 'পছন্দ';
+
+  @override
+  String get memoryCatRoutine => 'রুটিন';
+
+  @override
+  String get memoryCatProject => 'প্রজেক্ট';
+
+  @override
+  String get memoryCatFact => 'তথ্য';
 }
