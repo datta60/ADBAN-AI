@@ -332,4 +332,60 @@ describe('Phase 3 Chat & Conversation APIs', () => {
       await db.collection('messages').countDocuments({ userId: userOid }),
     ).toBe(beforeMsgs);
   });
+
+  it('persists inputMode: voice alongside text messages in unified conversation history', async () => {
+    const textTurn = await request(app)
+      .post('/api/v1/chat/messages')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ content: 'Start via text', language: 'en' });
+
+    expect(textTurn.status).toBe(201);
+    expect(textTurn.body.data.userMessage.inputMode).toBe('text');
+    expect(textTurn.body.data.assistantMessage.inputMode).toBe('text');
+    const convId = textTurn.body.data.conversation.id as string;
+
+    const voiceTurn = await request(app)
+      .post('/api/v1/chat/messages')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({
+        conversationId: convId,
+        content: 'Follow up via voice',
+        language: 'bn',
+        inputMode: 'voice',
+      });
+
+    expect(voiceTurn.status).toBe(201);
+    expect(voiceTurn.body.data.userMessage.inputMode).toBe('voice');
+    expect(voiceTurn.body.data.assistantMessage.inputMode).toBe('voice');
+    expect(voiceTurn.body.data.userMessage.sequence).toBe(3);
+    expect(voiceTurn.body.data.assistantMessage.sequence).toBe(4);
+
+    const badInputMode = await request(app)
+      .post('/api/v1/chat/messages')
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({
+        conversationId: convId,
+        content: 'Invalid mode',
+        inputMode: 'telepathy',
+      });
+    expect(badInputMode.status).toBe(400);
+
+    const history = await request(app)
+      .get(`/api/v1/conversations/${convId}`)
+      .set('Authorization', `Bearer ${tokenA}`);
+    expect(history.status).toBe(200);
+    expect(
+      history.body.data.messages.map(
+        (m: { inputMode: string; sequence: number }) => ({
+          sequence: m.sequence,
+          inputMode: m.inputMode,
+        }),
+      ),
+    ).toEqual([
+      { sequence: 1, inputMode: 'text' },
+      { sequence: 2, inputMode: 'text' },
+      { sequence: 3, inputMode: 'voice' },
+      { sequence: 4, inputMode: 'voice' },
+    ]);
+  });
 });

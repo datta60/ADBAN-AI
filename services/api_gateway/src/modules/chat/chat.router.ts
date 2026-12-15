@@ -29,6 +29,7 @@ export function createChatRouter(
         conversationId: body.conversationId,
         content: body.content,
         language: body.language ?? req.language,
+        inputMode: body.inputMode,
       });
       res.status(201).json({ success: true, data });
     } catch (error) {

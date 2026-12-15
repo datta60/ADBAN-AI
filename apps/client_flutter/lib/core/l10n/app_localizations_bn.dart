@@ -178,6 +178,54 @@ class AppLocalizationsBn extends AppLocalizations {
       'শুধু ভিজ্যুয়াল প্রিভিউ (ধাপ ১-এ লাইভ মাইক্রোফোন চালু নয়)';
 
   @override
+  String get voiceStateError =>
+      'ভয়েস ত্রুটি — অনুমতি পরীক্ষা করুন বা নিচে লিখুন';
+
+  @override
+  String get voiceMicActive => 'মাইক্রোফোন চালু · শুধু লোকাল STT';
+
+  @override
+  String get voiceMicStandby => 'মাইক্রোফোন বন্ধ · কথা বলতে শুরু করুন চাপুন';
+
+  @override
+  String get voiceStartButton => 'শুরু করুন';
+
+  @override
+  String get voiceStopButton => 'থামান';
+
+  @override
+  String get voiceMuteButton => 'মিউট';
+
+  @override
+  String get voiceUnmuteButton => 'আনমিউট';
+
+  @override
+  String get voiceInterruptButton => 'থামান (ইন্টারাপ্ট)';
+
+  @override
+  String get voiceContinuousLabel => 'ধারাবাহিক মোড';
+
+  @override
+  String get voiceContinuousHint =>
+      'ADBAN AI বলা শেষ করলে স্বয়ংক্রিয়ভাবে আবার শুনবে (ডিফল্ট বন্ধ)';
+
+  @override
+  String get voiceTranscriptTitle => 'শনাক্তকৃত কথা';
+
+  @override
+  String get voiceTranscriptPlaceholder => 'আপনার বলা কথা এখানে দেখা যাবে...';
+
+  @override
+  String get voiceReplyTitle => 'ADBAN AI উত্তর';
+
+  @override
+  String get voiceReplyPlaceholder =>
+      'ভয়েস উত্তর এখানে দেখা যাবে। স্টেজ ৫-এ লাইভ চ্যাট ইঞ্জিন যুক্ত হবে।';
+
+  @override
+  String get voiceOpenTextFallback => 'চ্যাটে লিখুন';
+
+  @override
   String get memoryTitle => 'ব্যক্তিগত মেমোরি ড্যাশবোর্ড';
 
   @override

@@ -418,6 +418,96 @@ abstract class AppLocalizations {
   /// **'Mic Preview Only (No Live Audio Capture in Phase 1)'**
   String get voiceMicIndicator;
 
+  /// No description provided for @voiceStateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice error — check permissions or type below'**
+  String get voiceStateError;
+
+  /// No description provided for @voiceMicActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone Active · Local On-Device STT'**
+  String get voiceMicActive;
+
+  /// No description provided for @voiceMicStandby.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone Off · Tap Start to Speak'**
+  String get voiceMicStandby;
+
+  /// No description provided for @voiceStartButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get voiceStartButton;
+
+  /// No description provided for @voiceStopButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get voiceStopButton;
+
+  /// No description provided for @voiceMuteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get voiceMuteButton;
+
+  /// No description provided for @voiceUnmuteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get voiceUnmuteButton;
+
+  /// No description provided for @voiceInterruptButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupt'**
+  String get voiceInterruptButton;
+
+  /// No description provided for @voiceContinuousLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuous Mode'**
+  String get voiceContinuousLabel;
+
+  /// No description provided for @voiceContinuousHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically listen again after ADBAN AI finishes speaking (off by default)'**
+  String get voiceContinuousHint;
+
+  /// No description provided for @voiceTranscriptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized Speech'**
+  String get voiceTranscriptTitle;
+
+  /// No description provided for @voiceTranscriptPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spoken words will appear here...'**
+  String get voiceTranscriptPlaceholder;
+
+  /// No description provided for @voiceReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ADBAN AI Response'**
+  String get voiceReplyTitle;
+
+  /// No description provided for @voiceReplyPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice responses will appear here. Live Chat Engine connects in Stage 5.'**
+  String get voiceReplyPlaceholder;
+
+  /// No description provided for @voiceOpenTextFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Type in Chat Instead'**
+  String get voiceOpenTextFallback;
+
   /// No description provided for @memoryTitle.
   ///
   /// In en, this message translates to:

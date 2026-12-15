@@ -37,6 +37,7 @@ export const EnvSchema = z
       .transform((val) => (val === undefined ? undefined : val === 'true')),
     CSRF_COOKIE_NAME: z.string().trim().min(1).default('adban_csrf_token'),
     AI_PROVIDER: z.enum(['mock']).default('mock'),
+    VOICE_PROVIDER: z.enum(['device_local', 'mock']).default('device_local'),
   })
   .superRefine((data, ctx) => {
     if (data.NODE_ENV === 'production') {

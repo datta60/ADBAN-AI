@@ -325,6 +325,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                           label: msg.language.code
                                               .toUpperCase(),
                                         ),
+                                        if (msg.inputMode == 'voice') ...[
+                                          const SizedBox(width: 6),
+                                          Icon(
+                                            Icons.mic_none_rounded,
+                                            size: 14,
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                        ],
                                         const Spacer(),
                                         Text(
                                           '#${msg.sequence}',

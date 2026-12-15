@@ -44,6 +44,7 @@ class ChatMessageItem {
     required this.content,
     required this.language,
     required this.createdAt,
+    this.inputMode = 'text',
     this.provider,
     this.model,
   });
@@ -55,6 +56,7 @@ class ChatMessageItem {
   final String content;
   final SupportedLanguage language;
   final DateTime createdAt;
+  final String inputMode; // 'text' | 'voice'
   final String? provider;
   final String? model;
 
@@ -72,6 +74,7 @@ class ChatMessageItem {
       createdAt:
           DateTime.tryParse((json['createdAt'] as String?) ?? '') ??
           DateTime.now(),
+      inputMode: (json['inputMode'] as String?) ?? 'text',
       provider: aiMeta?['provider'] as String?,
       model: aiMeta?['model'] as String?,
     );
@@ -179,6 +182,7 @@ class ChatApiClient {
     String? conversationId,
     required String content,
     SupportedLanguage language = SupportedLanguage.en,
+    String inputMode = 'text',
   }) async {
     final data = await _authClient.authorizedPost(
       '/chat/messages',
@@ -186,6 +190,7 @@ class ChatApiClient {
         'conversationId': ?conversationId,
         'content': content,
         'language': language.code,
+        'inputMode': inputMode,
       },
       language: language,
     );

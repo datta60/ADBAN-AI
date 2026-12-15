@@ -179,6 +179,55 @@ class AppLocalizationsHi extends AppLocalizations {
       'केवल विज़ुअल प्रीव्यू (चरण 1 में लाइव माइक्रोफ़ोन बंद है)';
 
   @override
+  String get voiceStateError => 'वॉइस त्रुटि — अनुमति जांचें या नीचे लिखें';
+
+  @override
+  String get voiceMicActive => 'माइक्रोफ़ोन सक्रिय · केवल लोकल STT';
+
+  @override
+  String get voiceMicStandby =>
+      'माइक्रोफ़ोन बंद · बोलने के लिए शुरू करें दबाएँ';
+
+  @override
+  String get voiceStartButton => 'शुरू करें';
+
+  @override
+  String get voiceStopButton => 'रोकें';
+
+  @override
+  String get voiceMuteButton => 'म्यूट';
+
+  @override
+  String get voiceUnmuteButton => 'अनम्यूट';
+
+  @override
+  String get voiceInterruptButton => 'रोकें (इंटरप्ट)';
+
+  @override
+  String get voiceContinuousLabel => 'निरंतर मोड';
+
+  @override
+  String get voiceContinuousHint =>
+      'ADBAN AI के बोलने के बाद स्वतः फिर से सुनें (डिफ़ॉल्ट रूप से बंद)';
+
+  @override
+  String get voiceTranscriptTitle => 'पहचाना गया भाषण';
+
+  @override
+  String get voiceTranscriptPlaceholder =>
+      'आपके बोले गए शब्द यहाँ दिखाई देंगे...';
+
+  @override
+  String get voiceReplyTitle => 'ADBAN AI उत्तर';
+
+  @override
+  String get voiceReplyPlaceholder =>
+      'वॉइस उत्तर यहाँ दिखाई देंगे। स्टेज 5 में लाइव चैट इंजन जुड़ेगा।';
+
+  @override
+  String get voiceOpenTextFallback => 'चैट में लिखें';
+
+  @override
   String get memoryTitle => 'व्यक्तिगत मेमोरी डैशबोर्ड';
 
   @override

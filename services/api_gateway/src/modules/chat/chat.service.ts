@@ -9,6 +9,7 @@ import {
 import {
   MessageRepository,
   toPublicMessage,
+  type MessageInputMode,
   type PublicMessage,
 } from '../../db/repositories/message.repository';
 import { UserRepository } from '../../db/repositories/user.repository';
@@ -147,6 +148,7 @@ export class ChatService {
     conversationId?: string;
     content: string;
     language: SupportedLanguage;
+    inputMode?: MessageInputMode;
   }): Promise<{
     conversation: PublicConversation;
     userMessage: PublicMessage;
@@ -201,12 +203,14 @@ export class ChatService {
     }
 
     const convId = conv._id.toHexString();
+    const inputMode: MessageInputMode = input.inputMode ?? 'text';
     const userMsgDoc = await messages.appendMessage({
       conversationId: convId,
       userId: input.userId,
       role: 'user',
       content: input.content,
       language: input.language,
+      inputMode,
     });
 
     const assistantMsgDoc = await messages.appendMessage({
@@ -215,6 +219,7 @@ export class ChatService {
       role: 'assistant',
       content: aiResult.content,
       language: input.language,
+      inputMode,
       aiMeta: {
         provider: aiResult.provider,
         model: aiResult.model,

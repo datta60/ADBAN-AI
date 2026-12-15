@@ -176,6 +176,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'Mic Preview Only (No Live Audio Capture in Phase 1)';
 
   @override
+  String get voiceStateError => 'Voice error — check permissions or type below';
+
+  @override
+  String get voiceMicActive => 'Microphone Active · Local On-Device STT';
+
+  @override
+  String get voiceMicStandby => 'Microphone Off · Tap Start to Speak';
+
+  @override
+  String get voiceStartButton => 'Start';
+
+  @override
+  String get voiceStopButton => 'Stop';
+
+  @override
+  String get voiceMuteButton => 'Mute';
+
+  @override
+  String get voiceUnmuteButton => 'Unmute';
+
+  @override
+  String get voiceInterruptButton => 'Interrupt';
+
+  @override
+  String get voiceContinuousLabel => 'Continuous Mode';
+
+  @override
+  String get voiceContinuousHint =>
+      'Automatically listen again after ADBAN AI finishes speaking (off by default)';
+
+  @override
+  String get voiceTranscriptTitle => 'Recognized Speech';
+
+  @override
+  String get voiceTranscriptPlaceholder =>
+      'Your spoken words will appear here...';
+
+  @override
+  String get voiceReplyTitle => 'ADBAN AI Response';
+
+  @override
+  String get voiceReplyPlaceholder =>
+      'Voice responses will appear here. Live Chat Engine connects in Stage 5.';
+
+  @override
+  String get voiceOpenTextFallback => 'Type in Chat Instead';
+
+  @override
   String get memoryTitle => 'Personal Memory Dashboard';
 
   @override

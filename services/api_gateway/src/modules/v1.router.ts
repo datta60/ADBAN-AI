@@ -13,9 +13,9 @@ import { createConversationsRouter } from './chat/conversations.router';
 import { createHealthRouter } from './health/health.router';
 import { createMetaRouter } from './meta/meta.router';
 import { createUsersRouter } from './users/users.router';
+import { createVoiceRouter } from './voice/voice.router';
 
 const FUTURE_MODULES: Array<{ path: string; name: string; phase: number }> = [
-  { path: '/voice', name: 'voice', phase: 4 },
   { path: '/memories', name: 'memories', phase: 5 },
   { path: '/files', name: 'files', phase: 7 },
   { path: '/research', name: 'research', phase: 9 },
@@ -37,6 +37,7 @@ export function createV1Router(env: AppEnv, dbAdapter: MongoAtlasAdapter): Route
   router.use('/users', createUsersRouter(dbAdapter, tokenService, passwordService));
   router.use('/conversations', createConversationsRouter(chatService, tokenService));
   router.use('/chat', createChatRouter(env, chatService, tokenService));
+  router.use('/voice', createVoiceRouter(env, tokenService));
 
   for (const mod of FUTURE_MODULES) {
     router.use(mod.path, (_req, _res, next) => {

@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-enum VoiceOrbMode { idle, listening, thinking, speaking }
+import '../theme/adban_theme.dart';
+
+enum VoiceOrbMode { idle, listening, thinking, speaking, error }
 
 class VoiceOrb extends StatefulWidget {
   const VoiceOrb({super.key, required this.mode, this.size = 220, this.onTap});
@@ -37,8 +39,25 @@ class _VoiceOrbState extends State<VoiceOrb>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final primary = theme.colorScheme.primary;
-    final secondary = theme.colorScheme.secondary;
+    final (primary, secondary) = switch (widget.mode) {
+      VoiceOrbMode.listening => (
+        AdbanColors.emerald,
+        theme.colorScheme.primary,
+      ),
+      VoiceOrbMode.thinking => (
+        theme.colorScheme.secondary,
+        theme.colorScheme.primary,
+      ),
+      VoiceOrbMode.speaking => (
+        theme.colorScheme.primary,
+        theme.colorScheme.secondary,
+      ),
+      VoiceOrbMode.error => (AdbanColors.crimson, AdbanColors.amber),
+      VoiceOrbMode.idle => (
+        theme.colorScheme.primary,
+        theme.colorScheme.secondary,
+      ),
+    };
 
     return Semantics(
       button: widget.onTap != null,
@@ -93,7 +112,8 @@ class _VoiceOrbPainter extends CustomPainter {
       VoiceOrbMode.idle => 0.04,
       VoiceOrbMode.listening => 0.14,
       VoiceOrbMode.thinking => 0.10,
-      VoiceOrbMode.speaking => 0.18,
+      VoiceOrbMode.speaking => 0.19,
+      VoiceOrbMode.error => 0.05,
     };
 
     // Subtle outer resonance rings
@@ -104,7 +124,7 @@ class _VoiceOrbPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.4
         ..color = (i.isEven ? primary : secondary).withValues(
-          alpha: 0.25 - i * 0.06,
+          alpha: 0.28 - i * 0.06,
         );
       canvas.drawCircle(center, maxR * ringScale, ringPaint);
     }
@@ -114,7 +134,11 @@ class _VoiceOrbPainter extends CustomPainter {
     const segments = 72;
     for (var i = 0; i <= segments; i++) {
       final angle = (i / segments) * math.pi * 2;
-      final waveFreq = mode == VoiceOrbMode.thinking ? 6 : 4;
+      final waveFreq = mode == VoiceOrbMode.thinking
+          ? 6
+          : mode == VoiceOrbMode.speaking
+          ? 5
+          : 4;
       final harmonic =
           math.sin(angle * waveFreq + theta * 2) *
           math.cos(angle * 2 - theta) *
@@ -144,7 +168,7 @@ class _VoiceOrbPainter extends CustomPainter {
 
     final orbStroke = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2
+      ..strokeWidth = 2.4
       ..shader = SweepGradient(
         colors: [primary, secondary, primary],
         transform: GradientRotation(theta),

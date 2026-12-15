@@ -294,7 +294,10 @@ class ActiveChatNotifier extends Notifier<ActiveChatState> {
     }
   }
 
-  Future<bool> sendMessage(String rawContent) async {
+  Future<bool> sendMessage(
+    String rawContent, {
+    String inputMode = 'text',
+  }) async {
     final content = rawContent.trim();
     if (content.isEmpty || state.isSending) return false;
 
@@ -318,6 +321,7 @@ class ActiveChatNotifier extends Notifier<ActiveChatState> {
             content: content,
             language: lang,
             createdAt: now,
+            inputMode: inputMode,
           ),
         )
         ..add(
@@ -329,6 +333,7 @@ class ActiveChatNotifier extends Notifier<ActiveChatState> {
             content: replyText,
             language: lang,
             createdAt: now,
+            inputMode: inputMode,
             provider: 'local-preview',
           ),
         );
@@ -349,6 +354,7 @@ class ActiveChatNotifier extends Notifier<ActiveChatState> {
             conversationId: state.conversation?.id,
             content: content,
             language: lang,
+            inputMode: inputMode,
           );
       final updatedMsgs = List<ChatMessageItem>.of(state.messages)
         ..add(res.userMessage)

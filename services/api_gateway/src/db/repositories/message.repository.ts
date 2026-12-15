@@ -1,6 +1,8 @@
 import { ObjectId, type Collection, type Db } from 'mongodb';
 import type { SupportedLanguage } from '../../core/constants';
 
+export type MessageInputMode = 'text' | 'voice';
+
 export interface MessageAIMeta {
   provider: string;
   model: string;
@@ -16,6 +18,7 @@ export interface MessageDocument {
   role: 'user' | 'assistant';
   content: string;
   language: SupportedLanguage;
+  inputMode?: MessageInputMode;
   aiMeta: MessageAIMeta | null;
   isDeleted: boolean;
   createdAt: Date;
@@ -28,6 +31,7 @@ export interface PublicMessage {
   role: 'user' | 'assistant';
   content: string;
   language: SupportedLanguage;
+  inputMode: MessageInputMode;
   aiMeta: MessageAIMeta | null;
   createdAt: string;
 }
@@ -40,6 +44,7 @@ export function toPublicMessage(doc: MessageDocument): PublicMessage {
     role: doc.role,
     content: doc.content,
     language: doc.language,
+    inputMode: doc.inputMode ?? 'text',
     aiMeta: doc.aiMeta,
     createdAt: doc.createdAt.toISOString(),
   };
@@ -71,6 +76,7 @@ export class MessageRepository {
     role: 'user' | 'assistant';
     content: string;
     language: SupportedLanguage;
+    inputMode?: MessageInputMode;
     aiMeta?: MessageAIMeta | null;
   }): Promise<MessageDocument> {
     const convOid = new ObjectId(input.conversationId);
@@ -85,6 +91,7 @@ export class MessageRepository {
         role: input.role,
         content: input.content,
         language: input.language,
+        inputMode: input.inputMode ?? 'text',
         aiMeta: input.aiMeta ?? null,
         isDeleted: false,
         createdAt: new Date(),

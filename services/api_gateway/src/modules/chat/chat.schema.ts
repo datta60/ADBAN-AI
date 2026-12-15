@@ -48,4 +48,5 @@ export const SendMessageSchema = z.object({
     .min(1, 'Message content cannot be empty.')
     .max(4000, 'Message content must not exceed 4000 characters.'),
   language: z.enum(SUPPORTED_LANGUAGES).optional(),
+  inputMode: z.enum(['text', 'voice']).default('text'),
 });
