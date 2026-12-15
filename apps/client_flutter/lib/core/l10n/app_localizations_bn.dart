@@ -1,0 +1,282 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get appTitle => 'ADBAN AI';
+
+  @override
+  String get appTagline => 'আপনার ব্যক্তিগত বুদ্ধিমত্তা';
+
+  @override
+  String get brandOrigin => 'বাংলাদেশে নির্মিত · অর্ণব দত্ত';
+
+  @override
+  String get phaseBadge => 'ধাপ ১ · লোকাল UI ফাউন্ডেশন';
+
+  @override
+  String get navDashboard => 'ড্যাশবোর্ড';
+
+  @override
+  String get navChat => 'চ্যাট';
+
+  @override
+  String get navHistory => 'ইতিহাস';
+
+  @override
+  String get navVoice => 'ভয়েস';
+
+  @override
+  String get navMemory => 'মেমোরি';
+
+  @override
+  String get navSettings => 'সেটিংস';
+
+  @override
+  String get navProfile => 'প্রোফাইল';
+
+  @override
+  String get actionContinue => 'এগিয়ে যান';
+
+  @override
+  String get actionGetStarted => 'ওয়ার্কস্পেস শুরু করুন';
+
+  @override
+  String get actionSkip => 'এড়িয়ে যান';
+
+  @override
+  String get actionNewChat => 'নতুন চ্যাট';
+
+  @override
+  String get actionSend => 'পাঠান';
+
+  @override
+  String get actionSave => 'সংরক্ষণ';
+
+  @override
+  String get actionCancel => 'বাতিল';
+
+  @override
+  String get actionEdit => 'সম্পাদনা';
+
+  @override
+  String get actionDelete => 'মুছে ফেলুন';
+
+  @override
+  String get actionPin => 'পিন করুন';
+
+  @override
+  String get actionUnpin => 'আনপিন করুন';
+
+  @override
+  String get onboardingTitle1 => 'জার্ভিস-মানের ব্যক্তিগত বুদ্ধিমত্তা';
+
+  @override
+  String get onboardingDesc1 =>
+      'গভীর বিশ্লেষণ, সময়োপযোগী সহায়তা এবং স্বাভাবিক কথোপকথনের জন্য তৈরি—কাজ সম্পন্ন না হলে কখনো ভান করে না।';
+
+  @override
+  String get onboardingTitle2 => 'বাংলাদেশ-কেন্দ্রিক বহুভাষিক অভিজ্ঞতা';
+
+  @override
+  String get onboardingDesc2 =>
+      'শুধুমাত্র ইংরেজি, বাংলাদেশের স্বাভাবিক বাংলা (বাংলিশসহ) এবং হিন্দি ভাষায় নির্ভুল সহায়তা।';
+
+  @override
+  String get onboardingTitle3 => 'প্রাইভেসি, মেমোরি ও ডেস্কটপ সুরক্ষা';
+
+  @override
+  String get onboardingDesc3 =>
+      'যেকোনো সময় মেমোরি দেখুন বা মুছে ফেলুন। পিসির যেকোনো কাজে আপনার স্পষ্ট অনুমতি ও তাৎক্ষণিক ইমারজেন্সি স্টপ থাকবে।';
+
+  @override
+  String get onboardingQuickSetup => 'আপনার পছন্দের ভাষা ও থিম বেছে নিন';
+
+  @override
+  String get dashboardGreeting => 'শুভ সকাল, অর্ণব';
+
+  @override
+  String get dashboardSubtitle =>
+      'আপনার ব্যক্তিগত কমান্ড ডেক লোকাল প্রিভিউ মোডে প্রস্তুত।';
+
+  @override
+  String get dashboardPromptHint =>
+      'ADBAN AI-কে বাংলা, Banglish, ইংরেজি বা হিন্দিতে লিখুন...';
+
+  @override
+  String get dashboardCapabilitiesTitle => 'মূল বুদ্ধিমত্তা মডিউল';
+
+  @override
+  String get dashboardRecentChats => 'সাম্প্রতিক কথোপকথন';
+
+  @override
+  String get dashboardPinnedMemories => 'পিন করা মেমোরি';
+
+  @override
+  String get dashboardSystemStatus => 'সিস্টেম ও নিরাপত্তা অবস্থা';
+
+  @override
+  String get chatHeaderSubtitle =>
+      'হাইব্রিড জার্ভিস + বন্ধুত্বপূর্ণ মোড · UI প্রিভিউ';
+
+  @override
+  String get chatInputHint => 'ADBAN AI-কে লিখুন (বাংলা, English বা हिन्दी)...';
+
+  @override
+  String get chatPreviewBanner =>
+      'ধাপ ১ UI প্রিভিউ: নিচের উত্তরগুলো লোকাল নমুনা। লাইভ AI API ধাপ ৩-এ যুক্ত হবে।';
+
+  @override
+  String get chatProposalTitle => 'প্রস্তাবিত কাজ · আপনার অনুমতি প্রয়োজন';
+
+  @override
+  String get chatProposalApproved => 'অনুমোদিত (নমুনা)';
+
+  @override
+  String get chatProposalPending => 'অনুমতির অপেক্ষায়';
+
+  @override
+  String get historyTitle => 'কথোপকথনের ইতিহাস';
+
+  @override
+  String get historySearchHint => 'আলাপ খুঁজুন...';
+
+  @override
+  String get historyAllFilter => 'সবগুলো';
+
+  @override
+  String get historyPinnedFilter => 'পিন করা';
+
+  @override
+  String get voiceTitle => 'ভয়েস অ্যাসিস্ট্যান্ট';
+
+  @override
+  String get voiceSubtitle =>
+      'ভিজ্যুয়াল ফাউন্ডেশন · বাংলা, ইংরেজি ও হিন্দি ভয়েসের জন্য প্রস্তুত';
+
+  @override
+  String get voiceStateIdle => 'শোনার জন্য প্রস্তুত';
+
+  @override
+  String get voiceStateListening => 'আপনার কথা শুনছি...';
+
+  @override
+  String get voiceStateThinking => 'তথ্য বিশ্লেষণ করছি...';
+
+  @override
+  String get voiceStateSpeaking => 'স্বাভাবিকভাবে বলছি...';
+
+  @override
+  String get voiceMicIndicator =>
+      'শুধু ভিজ্যুয়াল প্রিভিউ (ধাপ ১-এ লাইভ মাইক্রোফোন চালু নয়)';
+
+  @override
+  String get memoryTitle => 'ব্যক্তিগত মেমোরি ড্যাশবোর্ড';
+
+  @override
+  String get memorySubtitle =>
+      'সম্পূর্ণ নিয়ন্ত্রণ: সংরক্ষিত তথ্য দেখুন, সম্পাদনা, পিন বা মুছে ফেলুন।';
+
+  @override
+  String get memorySearchHint => 'মেমোরি খুঁজুন...';
+
+  @override
+  String get memorySensitivePromptTitle => 'সংবেদনশীল তথ্যের অনুমতি প্রিভিউ';
+
+  @override
+  String get memorySensitivePromptBody =>
+      'ADBAN AI স্বাস্থ্য বা আর্থিক সম্পর্কিত একটি তথ্য শনাক্ত করেছে। এটি কি দীর্ঘমেয়াদি মেমোরিতে সংরক্ষণ করবেন?';
+
+  @override
+  String get memoryConsentApprove => 'অনুমতি দিন ও রাখুন';
+
+  @override
+  String get memoryConsentDecline => 'অস্থায়ী রাখুন';
+
+  @override
+  String get settingsTitle => 'সেটিংস';
+
+  @override
+  String get settingsAppearance => 'থিম ও ডিজাইন';
+
+  @override
+  String get settingsLanguage => 'ভাষা (শুধুমাত্র: EN / BN / HI)';
+
+  @override
+  String get settingsPersonality => 'AI ব্যক্তিত্ব';
+
+  @override
+  String get settingsPersonalityDesc =>
+      'জার্ভিস-সুলভ দক্ষতার সাথে স্বাভাবিক ও আন্তরিক আলাপ';
+
+  @override
+  String get settingsProactivity => 'সক্রিয় সহায়তা';
+
+  @override
+  String get settingsBanglishMode => 'বাংলিশ ইনপুট প্রসেসিং';
+
+  @override
+  String get settingsBanglishDesc =>
+      'বাংলিশ লিখলে স্বাভাবিক বাংলাদেশি বাংলায় উত্তর দিন';
+
+  @override
+  String get settingsMemoryPrivacy => 'মেমোরি সংরক্ষণ ও প্রাইভেসি';
+
+  @override
+  String get settingsSafety => 'ডেস্কটপ অটোমেশন নিরাপত্তা';
+
+  @override
+  String get settingsSafetyDesc =>
+      'AI-চালিত কোনো আনুমানিক শেল কমান্ড নয় · অনুমোদন বাধ্যতামূলক · ইমারজেন্সি স্টপ';
+
+  @override
+  String get languageTitle => 'ভাষা নির্বাচন';
+
+  @override
+  String get languageSubtitle =>
+      'ADBAN AI শুধুমাত্র তিনটি ভাষা সমর্থন করে: ইংরেজি, বাংলা এবং হিন্দি।';
+
+  @override
+  String get languageEnglish => 'ইংরেজি (English)';
+
+  @override
+  String get languageBangla => 'বাংলা (Bangla)';
+
+  @override
+  String get languageHindi => 'হিন্দি (हिन्दी)';
+
+  @override
+  String get themeTitle => 'থিম নির্বাচন';
+
+  @override
+  String get themeSubtitle => 'আপনার ওয়ার্কস্পেসের ভিজ্যুয়াল থিম বেছে নিন।';
+
+  @override
+  String get themeDark => 'অবসিডিয়ান পালস (ডার্ক)';
+
+  @override
+  String get themeLight => 'ডেলাইট স্টুডিও (লাইট)';
+
+  @override
+  String get themeSystem => 'সিস্টেম অনুযায়ী';
+
+  @override
+  String get profileTitle => 'প্রোফাইল ও ডিভাইস';
+
+  @override
+  String get profileSubtitle =>
+      'ব্যক্তিগত পরিচয়, ডিভাইস সিঙ্ক এবং ডেটা মালিকানা।';
+
+  @override
+  String get profileExportData => 'আমার ডেটা এক্সপোর্ট করুন (JSON)';
+
+  @override
+  String get profileDeleteAccount => 'অ্যাকাউন্ট ও মেমোরি মুছুন';
+}

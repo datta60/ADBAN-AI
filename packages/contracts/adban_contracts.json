@@ -1,0 +1,33 @@
+{
+  "brand": {
+    "name": "ADBAN AI",
+    "meaning": "Arnob Datta · Bangladesh",
+    "tagline": "Your Personal Intelligence",
+    "origin": "Bangladesh"
+  },
+  "api": {
+    "currentVersion": "v1",
+    "basePath": "/api/v1"
+  },
+  "supportedLanguages": [
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "primaryRegion": "Global"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla",
+      "nativeName": "বাংলা",
+      "primaryRegion": "Bangladesh (bn-BD)"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "primaryRegion": "India / South Asia"
+    }
+  ],
+  "phase": 1
+}

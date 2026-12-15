@@ -1,0 +1,648 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bn.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_hi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('bn'),
+    Locale('hi'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ADBAN AI'**
+  String get appTitle;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Personal Intelligence'**
+  String get appTagline;
+
+  /// No description provided for @brandOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafted in Bangladesh · Arnob Datta'**
+  String get brandOrigin;
+
+  /// No description provided for @phaseBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase 1 · Local UI Foundation'**
+  String get phaseBadge;
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get navDashboard;
+
+  /// No description provided for @navChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get navChat;
+
+  /// No description provided for @navHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get navHistory;
+
+  /// No description provided for @navVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get navVoice;
+
+  /// No description provided for @navMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get navMemory;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// No description provided for @actionGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch Workspace'**
+  String get actionGetStarted;
+
+  /// No description provided for @actionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get actionSkip;
+
+  /// No description provided for @actionNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New Chat'**
+  String get actionNewChat;
+
+  /// No description provided for @actionSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get actionSend;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get actionPin;
+
+  /// No description provided for @actionUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get actionUnpin;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Jarvis-Grade Personal Intelligence'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingDesc1.
+  ///
+  /// In en, this message translates to:
+  /// **'Built for deep reasoning, proactive assistance, and natural conversation—always truthful about what was executed.'**
+  String get onboardingDesc1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangladesh-First Multilingual Core'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingDesc2.
+  ///
+  /// In en, this message translates to:
+  /// **'Native support strictly for English, Bangladeshi Bangla (including Banglish awareness), and Hindi.'**
+  String get onboardingDesc2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy, Memory & Desktop Safety'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingDesc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect or erase any memory anytime. Desktop actions always require explicit approval with an instant Emergency Stop.'**
+  String get onboardingDesc3;
+
+  /// No description provided for @onboardingQuickSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your preferred language & theme'**
+  String get onboardingQuickSetup;
+
+  /// No description provided for @dashboardGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, Arnob'**
+  String get dashboardGreeting;
+
+  /// No description provided for @dashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal command deck is ready in local preview mode.'**
+  String get dashboardSubtitle;
+
+  /// No description provided for @dashboardPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask ADBAN AI anything in English, বাংলা, Banglish, or हिन्दी...'**
+  String get dashboardPromptHint;
+
+  /// No description provided for @dashboardCapabilitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Core Intelligence Modules'**
+  String get dashboardCapabilitiesTitle;
+
+  /// No description provided for @dashboardRecentChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Conversations'**
+  String get dashboardRecentChats;
+
+  /// No description provided for @dashboardPinnedMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned Memories'**
+  String get dashboardPinnedMemories;
+
+  /// No description provided for @dashboardSystemStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'System & Safety Telemetry'**
+  String get dashboardSystemStatus;
+
+  /// No description provided for @chatHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid Jarvis + Friendly Mode · UI Preview'**
+  String get chatHeaderSubtitle;
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message ADBAN AI (English, বাংলা, or हिन्दी)...'**
+  String get chatInputHint;
+
+  /// No description provided for @chatPreviewBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase 1 UI Preview: Responses below are local simulations. Live OpenAI & tool APIs connect in Phase 3+.'**
+  String get chatPreviewBanner;
+
+  /// No description provided for @chatProposalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed Action · Approval Required'**
+  String get chatProposalTitle;
+
+  /// No description provided for @chatProposalApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved (Simulated)'**
+  String get chatProposalApproved;
+
+  /// No description provided for @chatProposalPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting Your Approval'**
+  String get chatProposalPending;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation History'**
+  String get historyTitle;
+
+  /// No description provided for @historySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search conversations...'**
+  String get historySearchHint;
+
+  /// No description provided for @historyAllFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get historyAllFilter;
+
+  /// No description provided for @historyPinnedFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get historyPinnedFilter;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Assistant'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual Foundation · Turn-Based & Realtime Ready'**
+  String get voiceSubtitle;
+
+  /// No description provided for @voiceStateIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to listen'**
+  String get voiceStateIdle;
+
+  /// No description provided for @voiceStateListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening to your voice...'**
+  String get voiceStateListening;
+
+  /// No description provided for @voiceStateThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Reasoning in context...'**
+  String get voiceStateThinking;
+
+  /// No description provided for @voiceStateSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking naturally...'**
+  String get voiceStateSpeaking;
+
+  /// No description provided for @voiceMicIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Mic Preview Only (No Live Audio Capture in Phase 1)'**
+  String get voiceMicIndicator;
+
+  /// No description provided for @memoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Memory Dashboard'**
+  String get memoryTitle;
+
+  /// No description provided for @memorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full transparency: view, edit, pin, or delete stored personal context.'**
+  String get memorySubtitle;
+
+  /// No description provided for @memorySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search memories...'**
+  String get memorySearchHint;
+
+  /// No description provided for @memorySensitivePromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive Memory Consent Preview'**
+  String get memorySensitivePromptTitle;
+
+  /// No description provided for @memorySensitivePromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'ADBAN AI detected a health or financial detail. Store it in long-term memory?'**
+  String get memorySensitivePromptBody;
+
+  /// No description provided for @memoryConsentApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow & Save'**
+  String get memoryConsentApprove;
+
+  /// No description provided for @memoryConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Ephemeral'**
+  String get memoryConsentDecline;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance & Theme'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language (Strict: EN / BN / HI)'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsPersonality.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Personality'**
+  String get settingsPersonality;
+
+  /// No description provided for @settingsPersonalityDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Jarvis-grade precision with warm, natural conversation'**
+  String get settingsPersonalityDesc;
+
+  /// No description provided for @settingsProactivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Proactive Assistance'**
+  String get settingsProactivity;
+
+  /// No description provided for @settingsBanglishMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Banglish Input Handling'**
+  String get settingsBanglishMode;
+
+  /// No description provided for @settingsBanglishDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Respond in natural Bangladeshi Bangla script'**
+  String get settingsBanglishDesc;
+
+  /// No description provided for @settingsMemoryPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Retention & Privacy'**
+  String get settingsMemoryPrivacy;
+
+  /// No description provided for @settingsSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop Automation Safety'**
+  String get settingsSafety;
+
+  /// No description provided for @settingsSafetyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero arbitrary shell execution · Mandatory approval · Emergency Stop'**
+  String get settingsSafetyDesc;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language Selector'**
+  String get languageTitle;
+
+  /// No description provided for @languageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ADBAN AI supports exactly three languages: English, Bangla, and Hindi.'**
+  String get languageSubtitle;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageBangla.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla (বাংলা)'**
+  String get languageBangla;
+
+  /// No description provided for @languageHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi (हिन्दी)'**
+  String get languageHindi;
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme Selector'**
+  String get themeTitle;
+
+  /// No description provided for @themeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your visual workspace aesthetic.'**
+  String get themeSubtitle;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Obsidian Pulse (Dark)'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight Studio (Light)'**
+  String get themeLight;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Match System'**
+  String get themeSystem;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile & Devices'**
+  String get profileTitle;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal workspace identity, sync targets, and privacy ownership.'**
+  String get profileSubtitle;
+
+  /// No description provided for @profileExportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export My Data (JSON)'**
+  String get profileExportData;
+
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account & Memories'**
+  String get profileDeleteAccount;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['bn', 'en', 'hi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
