@@ -108,5 +108,13 @@
   "authPasswordRuleHint": "At least 8 characters with letters and numbers",
   "authInvalidEmailError": "Please enter a valid email address.",
   "authPasswordMismatchError": "Passwords do not match.",
-  "authSessionBadge": "Authenticated Session"
+  "authSessionBadge": "Authenticated Session",
+  "chatEmptyTitle": "Start a new conversation",
+  "chatEmptySubtitle": "Ask ADBAN AI in English, বাংলা, Banglish, or हिन्दी.",
+  "chatSendingStatus": "ADBAN AI is thinking...",
+  "chatRetryButton": "Retry",
+  "chatRenameTitle": "Rename Conversation",
+  "chatDeleteTitle": "Delete Conversation",
+  "chatDeleteConfirm": "Delete this conversation and its messages?",
+  "chatHistoryEmpty": "No conversations yet."
 }

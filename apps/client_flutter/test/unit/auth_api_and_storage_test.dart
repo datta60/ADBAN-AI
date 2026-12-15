@@ -4,6 +4,7 @@ import 'package:adban_ai/core/constants/app_constants.dart';
 import 'package:adban_ai/core/network/auth_api_client.dart';
 import 'package:adban_ai/core/storage/secure_token_storage.dart';
 import 'package:adban_ai/core/storage/secure_token_storage_web.dart';
+import 'package:adban_ai/features/auth/auth_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -206,5 +207,31 @@ void main() {
         expect(await storage.readCsrfToken(), isNull);
       },
     );
+  });
+
+  group('Release-mode offline preview protection', () {
+    test('blocks localPreview when isDebugMode is false', () {
+      expect(
+        canAccessWorkspaceForMode(
+          status: AuthStatus.localPreview,
+          isDebugMode: false,
+        ),
+        isFalse,
+      );
+      expect(
+        canAccessWorkspaceForMode(
+          status: AuthStatus.localPreview,
+          isDebugMode: true,
+        ),
+        isTrue,
+      );
+      expect(
+        canAccessWorkspaceForMode(
+          status: AuthStatus.authenticated,
+          isDebugMode: false,
+        ),
+        isTrue,
+      );
+    });
   });
 }

@@ -352,4 +352,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authSessionBadge => 'Authenticated Session';
+
+  @override
+  String get chatEmptyTitle => 'Start a new conversation';
+
+  @override
+  String get chatEmptySubtitle =>
+      'Ask ADBAN AI in English, বাংলা, Banglish, or हिन्दी.';
+
+  @override
+  String get chatSendingStatus => 'ADBAN AI is thinking...';
+
+  @override
+  String get chatRetryButton => 'Retry';
+
+  @override
+  String get chatRenameTitle => 'Rename Conversation';
+
+  @override
+  String get chatDeleteTitle => 'Delete Conversation';
+
+  @override
+  String get chatDeleteConfirm => 'Delete this conversation and its messages?';
+
+  @override
+  String get chatHistoryEmpty => 'No conversations yet.';
 }

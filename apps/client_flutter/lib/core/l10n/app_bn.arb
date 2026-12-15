@@ -108,5 +108,13 @@
   "authPasswordRuleHint": "কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা থাকতে হবে",
   "authInvalidEmailError": "সঠিক ইমেইল ঠিকানা লিখুন।",
   "authPasswordMismatchError": "পাসওয়ার্ড দুটি মিলছে না।",
-  "authSessionBadge": "যাচাইকৃত সেশন"
+  "authSessionBadge": "যাচাইকৃত সেশন",
+  "chatEmptyTitle": "নতুন কথোপকথন শুরু করুন",
+  "chatEmptySubtitle": "ADBAN AI-কে বাংলা, Banglish, ইংরেজি বা হিন্দিতে লিখুন।",
+  "chatSendingStatus": "ADBAN AI চিন্তা করছে...",
+  "chatRetryButton": "আবার চেষ্টা করুন",
+  "chatRenameTitle": "কথোপকথনের নাম পরিবর্তন",
+  "chatDeleteTitle": "কথোপকথন মুছুন",
+  "chatDeleteConfirm": "এই কথোপকথন এবং এর সব বার্তা মুছে ফেলবেন?",
+  "chatHistoryEmpty": "এখনো কোনো কথোপকথন নেই।"
 }

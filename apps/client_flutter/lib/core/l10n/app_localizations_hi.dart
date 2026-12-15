@@ -355,4 +355,30 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get authSessionBadge => 'सत्यापित सत्र';
+
+  @override
+  String get chatEmptyTitle => 'नई बातचीत शुरू करें';
+
+  @override
+  String get chatEmptySubtitle =>
+      'ADBAN AI से हिंदी, अंग्रेज़ी, বাংলা या बांग्लिश में पूछें।';
+
+  @override
+  String get chatSendingStatus => 'ADBAN AI सोच रहा है...';
+
+  @override
+  String get chatRetryButton => 'पुनः प्रयास करें';
+
+  @override
+  String get chatRenameTitle => 'बातचीत का नाम बदलें';
+
+  @override
+  String get chatDeleteTitle => 'बातचीत हटाएं';
+
+  @override
+  String get chatDeleteConfirm =>
+      'क्या आप यह बातचीत और इसके सभी संदेश हटाना चाहते हैं?';
+
+  @override
+  String get chatHistoryEmpty => 'अभी तक कोई बातचीत नहीं है।';
 }

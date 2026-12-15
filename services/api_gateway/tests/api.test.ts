@@ -51,7 +51,7 @@ describe('ADBAN AI API Gateway Phase 1 endpoints', () => {
 
   it('returns 501 PHASE_NOT_ENABLED for future phase modular routes', async () => {
     const app = buildTestApp();
-    const res = await request(app).post('/api/v1/chat');
+    const res = await request(app).post('/api/v1/voice');
 
     expect(res.status).toBe(501);
     expect(res.body.success).toBe(false);

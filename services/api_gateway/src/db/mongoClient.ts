@@ -69,6 +69,26 @@ export class MongoAtlasAdapter {
       { expiresAt: 1 },
       { expireAfterSeconds: 0, name: 'idx_sessions_expiresAt_ttl' },
     );
+
+    const conversations = db.collection('conversations');
+    await conversations.createIndex(
+      { userId: 1, isDeleted: 1, lastMessageAt: -1 },
+      { name: 'idx_conversations_user_recent' },
+    );
+    await conversations.createIndex(
+      { userId: 1, isPinned: 1, lastMessageAt: -1 },
+      { name: 'idx_conversations_user_pinned' },
+    );
+
+    const messages = db.collection('messages');
+    await messages.createIndex(
+      { conversationId: 1, sequence: 1 },
+      { unique: true, name: 'idx_messages_conv_seq_unique' },
+    );
+    await messages.createIndex(
+      { userId: 1, createdAt: -1 },
+      { name: 'idx_messages_user_created' },
+    );
   }
 
   public getDb(): Db {

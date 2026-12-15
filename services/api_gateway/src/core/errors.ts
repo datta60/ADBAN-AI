@@ -68,6 +68,18 @@ export class ServiceUnavailableError extends AppError {
   }
 }
 
+export class NotFoundError extends AppError {
+  constructor(code = 'RESOURCE_NOT_FOUND', message = 'Resource not found.') {
+    super(404, code, message);
+  }
+}
+
+export class BadRequestError extends AppError {
+  constructor(code = 'BAD_REQUEST', message = 'Invalid request.', details?: unknown) {
+    super(400, code, message, details);
+  }
+}
+
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
   next(
     new AppError(404, 'ROUTE_NOT_FOUND', `No endpoint matches ${req.method} ${req.originalUrl}.`),

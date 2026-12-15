@@ -753,6 +753,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authenticated Session'**
   String get authSessionBadge;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new conversation'**
+  String get chatEmptyTitle;
+
+  /// No description provided for @chatEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask ADBAN AI in English, বাংলা, Banglish, or हिन्दी.'**
+  String get chatEmptySubtitle;
+
+  /// No description provided for @chatSendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'ADBAN AI is thinking...'**
+  String get chatSendingStatus;
+
+  /// No description provided for @chatRetryButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get chatRetryButton;
+
+  /// No description provided for @chatRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Conversation'**
+  String get chatRenameTitle;
+
+  /// No description provided for @chatDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Conversation'**
+  String get chatDeleteTitle;
+
+  /// No description provided for @chatDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this conversation and its messages?'**
+  String get chatDeleteConfirm;
+
+  /// No description provided for @chatHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet.'**
+  String get chatHistoryEmpty;
 }
 
 class _AppLocalizationsDelegate

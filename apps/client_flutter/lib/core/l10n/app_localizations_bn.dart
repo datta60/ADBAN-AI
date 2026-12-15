@@ -354,4 +354,29 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get authSessionBadge => 'যাচাইকৃত সেশন';
+
+  @override
+  String get chatEmptyTitle => 'নতুন কথোপকথন শুরু করুন';
+
+  @override
+  String get chatEmptySubtitle =>
+      'ADBAN AI-কে বাংলা, Banglish, ইংরেজি বা হিন্দিতে লিখুন।';
+
+  @override
+  String get chatSendingStatus => 'ADBAN AI চিন্তা করছে...';
+
+  @override
+  String get chatRetryButton => 'আবার চেষ্টা করুন';
+
+  @override
+  String get chatRenameTitle => 'কথোপকথনের নাম পরিবর্তন';
+
+  @override
+  String get chatDeleteTitle => 'কথোপকথন মুছুন';
+
+  @override
+  String get chatDeleteConfirm => 'এই কথোপকথন এবং এর সব বার্তা মুছে ফেলবেন?';
+
+  @override
+  String get chatHistoryEmpty => 'এখনো কোনো কথোপকথন নেই।';
 }

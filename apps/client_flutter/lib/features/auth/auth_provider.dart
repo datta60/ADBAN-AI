@@ -8,6 +8,14 @@ import '../../core/storage/secure_token_storage.dart';
 
 enum AuthStatus { checking, unauthenticated, authenticated, localPreview }
 
+bool canAccessWorkspaceForMode({
+  required AuthStatus status,
+  required bool isDebugMode,
+}) {
+  return status == AuthStatus.authenticated ||
+      (isDebugMode && status == AuthStatus.localPreview);
+}
+
 class AuthState {
   const AuthState({
     this.status = AuthStatus.checking,
@@ -22,8 +30,7 @@ class AuthState {
   final String? errorMessage;
 
   bool get canAccessWorkspace =>
-      status == AuthStatus.authenticated ||
-      (kDebugMode && status == AuthStatus.localPreview);
+      canAccessWorkspaceForMode(status: status, isDebugMode: kDebugMode);
 
   AuthState copyWith({
     AuthStatus? status,

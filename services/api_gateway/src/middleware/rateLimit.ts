@@ -9,6 +9,7 @@ interface RateBucket {
 export interface RateLimitOptions {
   windowMs: number;
   maxRequests: number;
+  keyBy?: 'ip' | 'user';
 }
 
 /**
@@ -27,7 +28,11 @@ export function createRateLimiter(options: RateLimitOptions) {
       }
     }
 
-    const key = `${req.ip ?? 'unknown'}:${req.baseUrl}${req.path}`;
+    const identity =
+      options.keyBy === 'user' && req.user?.id
+        ? `user:${req.user.id}`
+        : `ip:${req.ip ?? 'unknown'}`;
+    const key = `${identity}:${req.baseUrl}${req.path}`;
     const current = buckets.get(key);
 
     if (!current || current.resetAt <= now) {

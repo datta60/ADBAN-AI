@@ -1,15 +1,20 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:adban_ai/app/adban_app.dart';
 import 'package:adban_ai/core/constants/app_constants.dart';
 import 'package:adban_ai/core/network/auth_api_client.dart';
+import 'package:adban_ai/core/network/chat_api_client.dart';
 import 'package:adban_ai/core/providers/app_settings_provider.dart';
 import 'package:adban_ai/core/storage/preferences_storage.dart';
 import 'package:adban_ai/core/storage/secure_token_storage.dart';
 import 'package:adban_ai/features/auth/auth_provider.dart';
+import 'package:adban_ai/features/chat/chat_provider.dart';
 import 'package:adban_ai/features/dashboard/dashboard_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _TestAuthNotifier extends AuthNotifier {
@@ -37,10 +42,134 @@ const _sampleAuthUser = AuthUserProfile(
   theme: AppThemePreference.dark,
 );
 
+ChatApiClient _createFakeChatApiClient({bool failSend = false}) {
+  final storage = InMemoryTokenStorage();
+  storage.writeAccessToken('test-token');
+  final conversations = <Map<String, dynamic>>[
+    {
+      'id': 'c-1',
+      'title': 'ADBAN AI Phase 3 Plan',
+      'language': 'en',
+      'lastMessagePreview': 'Mock AI ready.',
+      'messageCount': 2,
+      'isPinned': true,
+      'lastMessageAt': '2026-12-15T10:00:00.000Z',
+    },
+  ];
+
+  final mockClient = MockClient((request) async {
+    if (request.url.path.endsWith('/conversations') &&
+        request.method == 'GET') {
+      return http.Response(
+        jsonEncode({
+          'success': true,
+          'data': {'conversations': conversations},
+        }),
+        200,
+      );
+    }
+
+    if (request.url.path.endsWith('/chat/messages') &&
+        request.method == 'POST') {
+      if (failSend) {
+        return http.Response(
+          jsonEncode({
+            'success': false,
+            'error': {'code': 'TEST_ERROR', 'message': 'Simulated error'},
+          }),
+          500,
+        );
+      }
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      final content = body['content'] as String;
+      final lang = (body['language'] as String?) ?? 'en';
+      return http.Response(
+        jsonEncode({
+          'success': true,
+          'data': {
+            'conversation': {
+              'id': 'c-new',
+              'title': content,
+              'language': lang,
+              'lastMessagePreview': 'Mock reply: $content',
+              'messageCount': 2,
+              'isPinned': false,
+              'lastMessageAt': '2026-12-15T10:05:00.000Z',
+            },
+            'userMessage': {
+              'id': 'm-u1',
+              'conversationId': 'c-new',
+              'sequence': 1,
+              'role': 'user',
+              'content': content,
+              'language': lang,
+              'createdAt': '2026-12-15T10:05:00.000Z',
+            },
+            'assistantMessage': {
+              'id': 'm-a1',
+              'conversationId': 'c-new',
+              'sequence': 2,
+              'role': 'assistant',
+              'content': '[ADBAN Local Mock AI] Reply to: $content',
+              'language': lang,
+              'createdAt': '2026-12-15T10:05:01.000Z',
+            },
+          },
+        }),
+        201,
+      );
+    }
+
+    if (request.url.path.contains('/conversations/') &&
+        request.method == 'PATCH') {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      return http.Response(
+        jsonEncode({
+          'success': true,
+          'data': {
+            'conversation': {
+              'id': 'c-1',
+              'title': body['title'] ?? 'ADBAN AI Phase 3 Plan',
+              'language': 'en',
+              'lastMessagePreview': 'Mock AI ready.',
+              'messageCount': 2,
+              'isPinned': body['isPinned'] ?? true,
+              'lastMessageAt': '2026-12-15T10:00:00.000Z',
+            },
+          },
+        }),
+        200,
+      );
+    }
+
+    if (request.url.path.contains('/conversations/') &&
+        request.method == 'DELETE') {
+      conversations.clear();
+      return http.Response(
+        jsonEncode({
+          'success': true,
+          'data': {'deleted': true, 'id': 'c-1'},
+        }),
+        200,
+      );
+    }
+
+    return http.Response('{}', 404);
+  });
+
+  final authClient = AuthApiClient(
+    tokenStorage: storage,
+    httpClient: mockClient,
+    isWeb: false,
+  );
+  return ChatApiClient(authClient);
+}
+
 Widget _buildTestApp({
   String initialLocation = '/dashboard',
   bool splashAutoNavigate = false,
   Future<bool> Function()? healthChecker,
+  ChatApiClient? chatClient,
   AuthState authState = const AuthState(
     status: AuthStatus.authenticated,
     user: _sampleAuthUser,
@@ -53,6 +182,9 @@ Widget _buildTestApp({
       ),
       secureTokenStorageProvider.overrideWithValue(InMemoryTokenStorage()),
       authProvider.overrideWith(() => _TestAuthNotifier(authState)),
+      chatApiClientProvider.overrideWithValue(
+        chatClient ?? _createFakeChatApiClient(),
+      ),
       if (healthChecker != null)
         backendHealthCheckerProvider.overrideWithValue(healthChecker),
     ],
@@ -90,7 +222,7 @@ void main() {
 
     await tester.tap(find.text('Chat').first);
     await tester.pumpAndSettle();
-    expect(find.text('Proposed Action · Approval Required'), findsOneWidget);
+    expect(find.text('Start a new conversation'), findsOneWidget);
 
     await tester.tap(find.text('Memory').first);
     await tester.pumpAndSettle();
@@ -103,6 +235,7 @@ void main() {
     await tester.tap(find.text('History').first);
     await tester.pumpAndSettle();
     expect(find.text('Conversation History'), findsOneWidget);
+    expect(find.text('ADBAN AI Phase 3 Plan'), findsOneWidget);
 
     await tester.tap(find.text('Profile').first);
     await tester.pumpAndSettle();
@@ -238,5 +371,51 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome Back'), findsOneWidget);
+  });
+
+  testWidgets(
+    'ChatScreen sends message and displays AI response and error retry',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+
+      await tester.pumpWidget(_buildTestApp(initialLocation: '/chat'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'Hello ADBAN');
+      await tester.tap(find.text('Send'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('[ADBAN Local Mock AI] Reply to: Hello ADBAN'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byTooltip('New Chat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Start a new conversation'), findsOneWidget);
+    },
+  );
+
+  testWidgets('HistoryScreen lists and deletes conversations cleanly', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    await tester.pumpWidget(_buildTestApp(initialLocation: '/history'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ADBAN AI Phase 3 Plan'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete Conversation'), findsOneWidget);
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('No conversations yet.'), findsOneWidget);
   });
 }

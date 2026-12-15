@@ -26,7 +26,7 @@ export function createMetaRouter(): Router {
         features: {
           uiFoundation: 'active',
           authentication: 'active_phase_2',
-          aiChat: 'planned_phase_3',
+          aiChat: 'active_phase_3_mock',
           voiceConversation: 'planned_phase_4',
           personalMemory: 'planned_phase_5',
           desktopAutomation: 'planned_phase_8',

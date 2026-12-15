@@ -244,6 +244,62 @@ class AuthApiClient {
     return _decodeResponse(response);
   }
 
+  Future<Map<String, dynamic>> authorizedGet(
+    String path, {
+    SupportedLanguage language = SupportedLanguage.en,
+  }) {
+    return _authorizedRequest(
+      (token) => _client.get(
+        Uri.parse('$baseUrl$path'),
+        headers: _baseHeaders(language: language, accessToken: token),
+      ),
+      language: language,
+    );
+  }
+
+  Future<Map<String, dynamic>> authorizedPost(
+    String path, {
+    Map<String, dynamic>? body,
+    SupportedLanguage language = SupportedLanguage.en,
+  }) {
+    return _authorizedRequest(
+      (token) => _client.post(
+        Uri.parse('$baseUrl$path'),
+        headers: _baseHeaders(language: language, accessToken: token),
+        body: jsonEncode(body ?? <String, dynamic>{}),
+      ),
+      language: language,
+    );
+  }
+
+  Future<Map<String, dynamic>> authorizedPatch(
+    String path, {
+    required Map<String, dynamic> body,
+    SupportedLanguage language = SupportedLanguage.en,
+  }) {
+    return _authorizedRequest(
+      (token) => _client.patch(
+        Uri.parse('$baseUrl$path'),
+        headers: _baseHeaders(language: language, accessToken: token),
+        body: jsonEncode(body),
+      ),
+      language: language,
+    );
+  }
+
+  Future<Map<String, dynamic>> authorizedDelete(
+    String path, {
+    SupportedLanguage language = SupportedLanguage.en,
+  }) {
+    return _authorizedRequest(
+      (token) => _client.delete(
+        Uri.parse('$baseUrl$path'),
+        headers: _baseHeaders(language: language, accessToken: token),
+      ),
+      language: language,
+    );
+  }
+
   Future<AuthUserProfile> getMe({
     SupportedLanguage language = SupportedLanguage.en,
   }) async {

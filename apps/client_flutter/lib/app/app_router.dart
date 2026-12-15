@@ -83,6 +83,7 @@ GoRouter createAdbanRouter({
             pageBuilder: (context, state) => NoTransitionPage(
               child: ChatScreen(
                 initialPrompt: state.uri.queryParameters['prompt'],
+                conversationId: state.uri.queryParameters['conversationId'],
               ),
             ),
           ),

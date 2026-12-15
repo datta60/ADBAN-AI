@@ -108,5 +108,13 @@
   "authPasswordRuleHint": "कम से कम 8 अक्षर, अक्षर और अंक आवश्यक हैं",
   "authInvalidEmailError": "कृपया मान्य ईमेल पता दर्ज करें।",
   "authPasswordMismatchError": "पासवर्ड मेल नहीं खाते।",
-  "authSessionBadge": "सत्यापित सत्र"
+  "authSessionBadge": "सत्यापित सत्र",
+  "chatEmptyTitle": "नई बातचीत शुरू करें",
+  "chatEmptySubtitle": "ADBAN AI से हिंदी, अंग्रेज़ी, বাংলা या बांग्लिश में पूछें।",
+  "chatSendingStatus": "ADBAN AI सोच रहा है...",
+  "chatRetryButton": "पुनः प्रयास करें",
+  "chatRenameTitle": "बातचीत का नाम बदलें",
+  "chatDeleteTitle": "बातचीत हटाएं",
+  "chatDeleteConfirm": "क्या आप यह बातचीत और इसके सभी संदेश हटाना चाहते हैं?",
+  "chatHistoryEmpty": "अभी तक कोई बातचीत नहीं है।"
 }
