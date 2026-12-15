@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:adban_ai/app/adban_app.dart';
 import 'package:adban_ai/core/providers/app_settings_provider.dart';
 import 'package:adban_ai/core/storage/preferences_storage.dart';
+import 'package:adban_ai/features/dashboard/dashboard_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,12 +11,15 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _buildTestApp({
   String initialLocation = '/dashboard',
   bool splashAutoNavigate = false,
+  Future<bool> Function()? healthChecker,
 }) {
   return ProviderScope(
     overrides: [
       preferencesStorageProvider.overrideWithValue(
         InMemoryPreferencesStorage(),
       ),
+      if (healthChecker != null)
+        backendHealthCheckerProvider.overrideWithValue(healthChecker),
     ],
     child: AdbanAiApp(
       initialLocation: initialLocation,
@@ -103,5 +109,47 @@ void main() {
 
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Good morning, Arnob'), findsOneWidget);
+  });
+
+  testWidgets('Dashboard shows loading, connected, and manual refresh states', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    final firstCheck = Completer<bool>();
+    var callCount = 0;
+
+    await tester.pumpWidget(
+      _buildTestApp(
+        initialLocation: '/dashboard',
+        healthChecker: () {
+          callCount++;
+          if (callCount == 1) return firstCheck.future;
+          return Future.value(true);
+        },
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Checking Backend Connection...'), findsOneWidget);
+
+    firstCheck.complete(false);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Backend Disconnected · Check API Server'),
+      findsOneWidget,
+    );
+
+    final refreshButton = find.byTooltip('Refresh backend status');
+    await tester.ensureVisible(refreshButton);
+    await tester.pumpAndSettle();
+    await tester.tap(refreshButton);
+    await tester.pumpAndSettle();
+
+    expect(callCount, 2);
+    expect(find.text('Backend Connected · API Health OK'), findsOneWidget);
   });
 }

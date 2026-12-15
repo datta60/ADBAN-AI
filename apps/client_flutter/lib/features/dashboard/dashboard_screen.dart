@@ -5,8 +5,15 @@ import 'package:go_router/go_router.dart';
 import '../../core/data/sample_data.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_settings_provider.dart';
+import '../../core/services/api_health_service.dart';
 import '../../core/theme/adban_theme.dart';
 import '../../core/widgets/adban_card.dart';
+
+final backendHealthCheckerProvider = Provider<Future<bool> Function()>((ref) {
+  return () async => (await ApiHealthService.checkConnection()) == true;
+});
+
+enum _BackendHealthState { checking, connected, disconnected }
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -17,11 +24,37 @@ class DashboardScreen extends ConsumerStatefulWidget {
 
 class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   final TextEditingController _quickPromptController = TextEditingController();
+  _BackendHealthState _healthState = _BackendHealthState.checking;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkBackendHealth();
+  }
 
   @override
   void dispose() {
     _quickPromptController.dispose();
     super.dispose();
+  }
+
+  Future<void> _checkBackendHealth() async {
+    if (mounted) {
+      setState(() => _healthState = _BackendHealthState.checking);
+    }
+    bool isHealthy = false;
+    try {
+      final checker = ref.read(backendHealthCheckerProvider);
+      isHealthy = await checker();
+    } catch (_) {
+      isHealthy = false;
+    }
+    if (!mounted) return;
+    setState(() {
+      _healthState = isHealthy
+          ? _BackendHealthState.connected
+          : _BackendHealthState.disconnected;
+    });
   }
 
   void _openChatWithPrompt() {
@@ -39,8 +72,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final settings = ref.watch(appSettingsProvider);
-    final pinnedMemories =
-        AdbanSampleData.initialMemories.where((m) => m.isPinned).toList();
+    final pinnedMemories = AdbanSampleData.initialMemories
+        .where((m) => m.isPinned)
+        .toList();
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -102,8 +136,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
                             filled: false,
-                            contentPadding:
-                                const EdgeInsets.symmetric(horizontal: 8),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                            ),
                           ),
                         ),
                       ),
@@ -133,8 +168,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     final cols = constraints.maxWidth >= 900
                         ? 4
                         : constraints.maxWidth >= 560
-                            ? 2
-                            : 1;
+                        ? 2
+                        : 1;
                     final itemWidth =
                         (constraints.maxWidth - (14 * (cols - 1))) / cols;
                     final modules = [
@@ -154,7 +189,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       ),
                       (
                         title: l10n.navMemory,
-                        desc: '${AdbanSampleData.initialMemories.length} sample memories · Full control',
+                        desc:
+                            '${AdbanSampleData.initialMemories.length} sample memories · Full control',
                         icon: Icons.psychology_outlined,
                         color: AdbanColors.emerald,
                         route: '/memory',
@@ -185,12 +221,22 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                       color: m.color.withValues(alpha: 0.14),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
-                                    child: Icon(m.icon, color: m.color, size: 22),
+                                    child: Icon(
+                                      m.icon,
+                                      color: m.color,
+                                      size: 22,
+                                    ),
                                   ),
                                   const SizedBox(height: 14),
-                                  Text(m.title, style: theme.textTheme.titleMedium),
+                                  Text(
+                                    m.title,
+                                    style: theme.textTheme.titleMedium,
+                                  ),
                                   const SizedBox(height: 4),
-                                  Text(m.desc, style: theme.textTheme.bodyMedium),
+                                  Text(
+                                    m.desc,
+                                    style: theme.textTheme.bodyMedium,
+                                  ),
                                 ],
                               ),
                             ),
@@ -226,8 +272,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             ],
                           ),
                           const SizedBox(height: 8),
-                          for (final conv
-                              in AdbanSampleData.conversations.take(3))
+                          for (final conv in AdbanSampleData.conversations.take(
+                            3,
+                          ))
                             ListTile(
                               contentPadding: EdgeInsets.zero,
                               onTap: () => context.go('/chat'),
@@ -299,27 +346,45 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                   Expanded(
                                     child: Text(
                                       mem.content,
-                                      style: theme.textTheme.bodyMedium?.copyWith(
-                                        color: theme.textTheme.bodyLarge?.color,
-                                      ),
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            color: theme
+                                                .textTheme
+                                                .bodyLarge
+                                                ?.color,
+                                          ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
                           const Divider(height: 20),
-                          Text(
-                            l10n.dashboardSystemStatus,
-                            style: theme.textTheme.titleSmall,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.dashboardSystemStatus,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleSmall,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: 'Refresh backend status',
+                                visualDensity: VisualDensity.compact,
+                                onPressed:
+                                    _healthState == _BackendHealthState.checking
+                                    ? null
+                                    : _checkBackendHealth,
+                                icon: const Icon(
+                                  Icons.refresh_rounded,
+                                  size: 18,
+                                ),
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 6),
-                          Text(
-                            'Local Mode · Zero Paid Cloud Active · API Gateway Health Ready',
-                            style: AdbanTheme.monoStyle(
-                              color: AdbanColors.emerald,
-                              fontSize: 12,
-                            ),
-                          ),
+                          _BackendStatusRow(state: _healthState),
                         ],
                       ),
                     );
@@ -349,6 +414,60 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _BackendStatusRow extends StatelessWidget {
+  const _BackendStatusRow({required this.state});
+
+  final _BackendHealthState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final neutralColor =
+        theme.textTheme.bodyMedium?.color ?? theme.colorScheme.onSurface;
+
+    final (color, label) = switch (state) {
+      _BackendHealthState.checking => (
+        neutralColor,
+        'Checking Backend Connection...',
+      ),
+      _BackendHealthState.connected => (
+        AdbanColors.emerald,
+        'Backend Connected · API Health OK',
+      ),
+      _BackendHealthState.disconnected => (
+        AdbanColors.crimson,
+        'Backend Disconnected · Check API Server',
+      ),
+    };
+
+    return Row(
+      children: [
+        if (state == _BackendHealthState.checking)
+          SizedBox(
+            width: 14,
+            height: 14,
+            child: CircularProgressIndicator(strokeWidth: 2, color: color),
+          )
+        else
+          Icon(
+            state == _BackendHealthState.connected
+                ? Icons.check_circle_outline_rounded
+                : Icons.error_outline_rounded,
+            size: 16,
+            color: color,
+          ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            label,
+            style: AdbanTheme.monoStyle(color: color, fontSize: 12),
+          ),
+        ),
+      ],
     );
   }
 }
